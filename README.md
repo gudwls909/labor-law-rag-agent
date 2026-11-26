@@ -5,6 +5,17 @@
 
 > 진행 중. 데모·평가용이며 법률 자문이 아니다.
 
+## 실행
+
+```bash
+conda create -n hr-agent python=3.11 && conda activate hr-agent
+pip install openai python-dotenv numpy pytest langgraph langchain-openai
+cp .env.example .env        # OPENAI_API_KEY
+pytest                      # 78개, API 호출 없음 (가짜 LLM)
+python -m hr.agent "입사 1년이 안 됐는데 연차 쓸 수 있나요?" E001
+python eval/run_agent.py --split dev --tag v2
+```
+
 ## 데이터
 
 | 문서 | 출처 | 시행일 | 조문 |
@@ -25,5 +36,5 @@
 - [x] 평가 세트 (`data/eval/`): dev 32 + held-out 24. 범주: 회사 규정, 법 조문, **2026년 개정 조문**, 법+규정 연결, 직원 정보, 연차 계산, 휴가 신청, 신청 거부, **법과 규정의 충돌**, **답이 없는 질문**. 질문마다 근거 조문과 그 원문 문구를 달고 테스트로 검증
 - [x] `hr/reference.py`: 연차 계산 참조 구현 (정답·HR 시드 검증용, Agent에게는 주지 않음)
 - [x] 베이스라인 (dev): 문서 없는 LLM 14/32 (2026 개정 조문 0/3, 옛 법으로 답함), 키워드 검색 23/32, 임베딩 21/32, 둘 다 23/32. 실행·직원 정보·충돌·참조 따라가기에서 막힘 ([기록 4번](docs/troubleshooting_log.md))
-- [ ] Agent (LangGraph): 검색 → 답변·인용 → 도구 실행 → 근거 대조
+- [x] Agent (`hr/agent.py`, LangGraph): 도구 5개 + 인용 검증(읽은 조문만 인용 가능). 본인 정보만 조회·신청하도록 코드로 강제. **dev 30/32** (키워드 검색 + LLM 23/32), 실행·직원 질문 전부 정답 ([기록 5번](docs/troubleshooting_log.md))
 - [ ] 평가, 서비스

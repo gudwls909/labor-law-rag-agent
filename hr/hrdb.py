@@ -27,7 +27,9 @@ SEED = [
 
 
 def connect(path=DB_PATH):
-    con = sqlite3.connect(path)
+    # LangGraph ToolNode는 도구를 다른 스레드에서 실행한다 → 만든 스레드 밖에서도 쓸 수 있게
+    # shortcut: 한 실행 안에서 여러 도구가 동시에 쓰면 SQLite가 직렬화한다. 웹 서비스로 동시 사용자가 생기면 Postgres로
+    con = sqlite3.connect(path, check_same_thread=False)
     con.row_factory = sqlite3.Row
     return con
 
