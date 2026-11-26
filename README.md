@@ -4,6 +4,8 @@
 휴가 신청 같은 업무를 HR 시스템 도구로 실행하는 Agent. 근거가 실제로 맞는지, 모르는 것을 모른다고 하는지까지 평가한다.
 
 > 진행 중. 데모·평가용이며 법률 자문이 아니다.
+>
+> **held-out (24문항, 3회 반복, 규칙을 먼저 커밋)**: Agent **22.3/24**, 키워드 검색 + LLM 17.0, 임베딩 16.0, 문서 없는 LLM 8.7. Agent − 키워드 문항당 차이 +0.22, 95% CI [+0.03, +0.43]. Agent는 실행·직원 질문을 전부 맞혔고, 답이 없는 질문에서 3번 중 1번꼴로 일반 정보를 덧붙여 답하려 했다 ([기록 6번](docs/troubleshooting_log.md))
 
 ## 실행
 
@@ -37,4 +39,5 @@ python eval/run_agent.py --split dev --tag v2
 - [x] `hr/reference.py`: 연차 계산 참조 구현 (정답·HR 시드 검증용, Agent에게는 주지 않음)
 - [x] 베이스라인 (dev): 문서 없는 LLM 14/32 (2026 개정 조문 0/3, 옛 법으로 답함), 키워드 검색 23/32, 임베딩 21/32, 둘 다 23/32. 실행·직원 정보·충돌·참조 따라가기에서 막힘 ([기록 4번](docs/troubleshooting_log.md))
 - [x] Agent (`hr/agent.py`, LangGraph): 도구 5개 + 인용 검증(읽은 조문만 인용 가능). 본인 정보만 조회·신청하도록 코드로 강제. **dev 30/32** (키워드 검색 + LLM 23/32), 실행·직원 질문 전부 정답 ([기록 5번](docs/troubleshooting_log.md))
-- [ ] 평가, 서비스
+- [x] held-out 평가 (`eval/summarize.py`)
+- [ ] 서비스 (웹 UI, Postgres)

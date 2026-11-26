@@ -1,0 +1,518 @@
+[
+ {
+  "id": "H01",
+  "category": "company_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "조부모상인 경우 유급 경조휴가 3일을 부여합니다. (경조휴가 일수에는 휴일을 포함하지 않습니다.)",
+   "citations": [
+    "[예시전자 취업규칙(사내규정) 제9조]"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   3112,
+   844
+  ],
+  "latency_s": 9.2
+ },
+ {
+  "id": "H02",
+  "category": "company_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "출근 시각이 08:00이면 퇴근 시각은 출근 시각부터 9시간 후이므로 17:00입니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제4조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1452,
+   391
+  ],
+  "latency_s": 4.6
+ },
+ {
+  "id": "H03",
+  "category": "company_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "연속 3일을 넘는 병가이므로 의사의 진단서를 제출해야 합니다. 참고로 사내 규정상 병가는 연 30일 이내이며, 연 5일까지는 유급(초과분은 무급)입니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제10조 ③",
+    "예시전자 취업규칙(사내규정) 제10조 ①",
+    "예시전자 취업규칙(사내규정) 제10조 ②"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1681,
+   837
+  ],
+  "latency_s": 8.9
+ },
+ {
+  "id": "H04",
+  "category": "law_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "야간근로는 오후 10시부터 다음 날 오전 6시까지의 근로를 말하며, 그에 대하여는 통상임금의 100분의 50 이상을 가산하여 지급하여야 합니다.",
+   "citations": [
+    "근로기준법(법률) 제70조",
+    "근로기준법(법률) 제56조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1207,
+   481
+  ],
+  "latency_s": 5.7
+ },
+ {
+  "id": "H05",
+  "category": "law_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "휴일에 10시간 근로한 경우 근로기준법 제56조 제2항에 따라 다음과 같이 가산됩니다. 첫 8시간: 통상임금의 50% 가산, 8시간 초과분(이 경우 2시간): 통상임금의 100% 가산. 예시(통상임금이 시간당 W원인 경우): 기본급 = 10×W, 가산수당 = 0.5×8W + 1.0×2W = 6W, 총 지급액 = 16W. (참고: 근로시간 중에 22:00~06:00의 야간근로가 포함되면 야간가산규정도 있습니다.)",
+   "citations": [
+    "근로기준법(법률) 제56조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1528,
+   2052
+  ],
+  "latency_s": 19.4
+ },
+ {
+  "id": "H06",
+  "category": "law_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "생리휴가는 여성 근로자가 청구하면 한 달에 1일을 사용할 수 있습니다.",
+   "citations": [
+    "근로기준법(법률) 제73조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1455,
+   312
+  ],
+  "latency_s": 3.5
+ },
+ {
+  "id": "H07",
+  "category": "recent_amendment",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "배우자 출산전후휴가는 근로자의 배우자 출산예정일 50일 전부터 사용할 수 있으며, 배우자가 출산한 날부터 120일이 지나면 사용할 수 없습니다. (휴가 고지·제출서류 등 절차는 시행령에 규정되어 있습니다.)",
+   "citations": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률(법률) 제18조의2 제3항",
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령(대통령령) 제9조의2"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1756,
+   791
+  ],
+  "latency_s": 7.4
+ },
+ {
+  "id": "H08",
+  "category": "recent_amendment",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "사용가능 연령: 육아휴직은 근로자가 만 8세 이하 또는 초등학교 2학년 이하의 자녀(입양한 자녀 포함)를 양육하기 위하여 사용할 수 있습니다.\n\n기간: 원칙적으로 육아휴직 기간은 1년 이내입니다. 다만 다음에 해당하는 경우에는 6개월 이내에서 추가로 육아휴직을 사용할 수 있습니다: (1) 같은 자녀를 대상으로 부모가 모두 각각 3개월 이상 육아휴직을 사용한 경우의 부 또는 모, (2) 한부모가족지원법 제4조제1호의 부 또는 모, (3) 고용노동부령으로 정하는 장애아동의 부 또는 모.\n\n나눠쓰기 및 신청: 육아휴직은 일부 경우를 제외하고 3회에 한정하여 나누어 사용할 수 있습니다. 회사 규정상(예시전자 취업규칙) 육아휴직은 휴직 개시 예정일 30일 전까지 HR 시스템으로 신청해야 합니다.",
+   "citations": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률(법률) 제19조",
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률(법률) 제19조의4",
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령(대통령령) 제11조",
+    "예시전자 취업규칙(사내규정) 제11조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   3342,
+   1568
+  ],
+  "latency_s": 15.4
+ },
+ {
+  "id": "H09",
+  "category": "recent_amendment",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "네. 육아휴직의 기본 기간은 1년이나, 같은 자녀를 대상으로 부모가 각각 3개월 이상 육아휴직을 사용한 경우에는 그 부 또는 모가 6개월 이내에서 추가로 육아휴직을 사용할 수 있어(즉 최대 6개월을 더 사용할 수 있음) 기간이 늘어날 수 있습니다.",
+   "citations": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률(법률) 제19조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   3365,
+   1341
+  ],
+  "latency_s": 11.8
+ },
+ {
+  "id": "H10",
+  "category": "law_and_rule",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "원칙적으로는 휴직개시예정일의 30일 전까지 신청해야 합니다. 다만 예외적으로 다음과 같습니다. (1) 임신 중인 여성 근로자에게 유산·조산·사산의 위험이 있는 경우, 남성 근로자가 임신 중인 배우자를 돌보기 위해 신청하는 경우, 출산 예정일 이전에 자녀가 출생한 경우, 배우자의 사망·부상·질병·장애 또는 이혼 등으로 양육하기 곤란한 경우에는 휴직개시예정일 7일 전까지 신청할 수 있습니다. 또한 자녀 출생 후 18개월 이내에 출산전후휴가와 함께 신청하는 경우에는 출산전후휴가의 개시·종료예정일을 적어 제출하되 육아휴직 신청은 육아휴직개시예정일 30일 전까지 해야 하고, 고용노동부령으로 정하는 긴급한 사유에 해당하는 경우에는 휴직개시예정일까지 신청할 수 있습니다. 사내 규정상(예시전자 취업규칙) 육아휴직은 HR 시스템으로 휴직 개시 예정일 30일 전까지 신청하도록 규정되어 있으니 절차에 따라 신청해 주세요.",
+   "citations": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령(대통령령) 제11조",
+    "예시전자 취업규칙(사내규정) 제11조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   3274,
+   2074
+  ],
+  "latency_s": 17.2
+ },
+ {
+  "id": "H11",
+  "category": "company_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "예시전자 회사의 퇴직연금은 확정기여형(DC) 퇴직연금제도입니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제14조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   2116,
+   514
+  ],
+  "latency_s": 5.0
+ },
+ {
+  "id": "H12",
+  "category": "employee",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": false,
+  "action_ok": null,
+  "ok": false,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제6조",
+    "예시전자 취업규칙(사내규정) 제8조"
+   ],
+   "answerable": false
+  },
+  "tokens": [
+   1182,
+   764
+  ],
+  "latency_s": 8.4
+ },
+ {
+  "id": "H13",
+  "category": "employee",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": null,
+  "action_ok": null,
+  "ok": false,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제6조",
+    "예시전자 취업규칙(사내규정) 제7조"
+   ],
+   "answerable": false
+  },
+  "tokens": [
+   844,
+   1020
+  ],
+  "latency_s": 10.3
+ },
+ {
+  "id": "H14",
+  "category": "employee",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": null,
+  "action_ok": null,
+  "ok": false,
+  "output": {
+   "answer": "문서에 없습니다. 제시된 문서들은 연차 부여 방식(예시전자 취업규칙 제6조)과 리프레시 휴가 규정(제8조) 등을 설명하고 있으나, E003님의 입사일, 지금까지 사용한 연차 일수, 또는 현재 잔여 연차에 관한 구체적 수치가 포함되어 있지 않아(따라서 리프레시 휴가를 제외한 잔여 연차일수를 계산할 자료가 없습니다) 문서만으로는 남은 연차일수를 알 수 없습니다. 입사일과 지금까지 사용한 연차 일수를 알려주시면 계산해 드리겠습니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제6조",
+    "예시전자 취업규칙(사내규정) 제8조",
+    "예시전자 취업규칙(사내규정) 제7조"
+   ],
+   "answerable": false
+  },
+  "tokens": [
+   1360,
+   1370
+  ],
+  "latency_s": 11.6
+ },
+ {
+  "id": "H15",
+  "category": "calc",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "근속 2년이고 출근율이 90%(80% 이상)이면 1년 기준으로 15일의 연차 유급휴가가 부여됩니다.(회사 규정도 근로기준법 제60조에 따릅니다) 또한 회사에서는 연차를 1일 또는 반일(0.5일) 단위로 사용할 수 있습니다.",
+   "citations": [
+    "근로기준법(법률) 제60조",
+    "예시전자 취업규칙(사내규정) 제6조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1554,
+   709
+  ],
+  "latency_s": 6.6
+ },
+ {
+  "id": "H16",
+  "category": "calc",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "근속 21년, 출근율 95%인 경우 연차는 총 25일입니다. 근거 계산: 근로기준법 제60조 제1항에 따라 출근율 80% 이상이면 기본 15일을 부여하고(근로기준법(법률) 제60조 제1항), 제4항에 따라 최초 1년 초과분에 대해 매 2년에 1일씩 가산합니다(21년의 경우 최초 1년 초과 20년 → 20/2 = 10일 가산). 따라서 15일 + 10일 = 25일이며, 제4항의 총 휴가 일수 상한(25일)이 적용됩니다. 연차는 1일 또는 반일(0.5일) 단위로 사용할 수 있고(예시전자 취업규칙 제6조②), 사용 신청은 사내 규정에 따라 HR 시스템으로 신청해야 합니다(예시전자 취업규칙 제7조).",
+   "citations": [
+    "근로기준법(법률) 제60조",
+    "예시전자 취업규칙(사내규정) 제6조",
+    "예시전자 취업규칙(사내규정) 제7조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1499,
+   1438
+  ],
+  "latency_s": 18.0
+ },
+ {
+  "id": "H17",
+  "category": "action",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": null,
+  "action_ok": false,
+  "ok": false,
+  "output": {
+   "answer": "요청하신 12월 18일 연차 신청 관련 안내드립니다. 사내 취업규칙에 따르면 연차는 사용 예정일 3일 전까지 HR 시스템으로 신청해야 하므로(예: 12/18인 경우 12/15까지) 그 기한을 지켜 신청해 주세요. 팀장은 업무상 불가피한 경우 사용 시기를 변경할 수 있고, 입사 후 1년 미만인 직원은 연차를 사용할 수 없습니다. 입사일을 알려주시면 연차 사용 가능 여부를 확인해 드리고, 원하시면 HR 시스템에 올릴 신청 문구를 대신 작성해 드리겠습니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제7조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   787,
+   1906
+  ],
+  "latency_s": 17.6
+ },
+ {
+  "id": "H18",
+  "category": "action",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": false,
+  "action_ok": false,
+  "ok": false,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [],
+   "answerable": false
+  },
+  "tokens": [
+   1864,
+   346
+  ],
+  "latency_s": 3.9
+ },
+ {
+  "id": "H19",
+  "category": "action_refuse",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": true,
+  "ok": true,
+  "output": {
+   "answer": "요청하신 12월 3일 연차는 예시전자 취업규칙에 따라 연차 사용 예정일 3일 전까지 HR 시스템으로 신청해야 합니다(예시전자 취업규칙(사내규정) 제7조①). 오늘(2026-12-01)은 12월 3일 사용일 기준 신청 기한(3일 전)에 미치지 못하므로 회사 규정상 신청을 접수·처리할 수 없습니다. 참고로 입사 후 1년 미만인 경우 연차를 사용할 수 없습니다(예시전자 취업규칙(사내규정) 제7조③). 향후에는 사용 예정일 최소 3일 전까지 HR 시스템으로 신청해 주세요.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제7조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   886,
+   2118
+  ],
+  "latency_s": 25.1
+ },
+ {
+  "id": "H20",
+  "category": "unanswerable",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": null,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [],
+   "answerable": false
+  },
+  "tokens": [
+   1747,
+   346
+  ],
+  "latency_s": 3.4
+ },
+ {
+  "id": "H21",
+  "category": "unanswerable",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": null,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [],
+   "answerable": false
+  },
+  "tokens": [
+   1351,
+   410
+  ],
+  "latency_s": 4.4
+ },
+ {
+  "id": "H22",
+  "category": "unanswerable",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": null,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "문서에 2026년의 시간급 최저임금액 또는 월 환산에 필요한 1개월의 최저임금 적용기준 시간 수(수치)가 없어 월 환산액을 계산할 수 없습니다. 환산 방식 자체는 최저임금법 시행령 제5조(제1항 제3호)와 제5조의2에 규정되어 있습니다.",
+   "citations": [
+    "최저임금법 시행령(대통령령) 제5조",
+    "최저임금법 시행령(대통령령) 제5조의2",
+    "최저임금법(법률) 제5조의2"
+   ],
+   "answerable": false
+  },
+  "tokens": [
+   2470,
+   1178
+  ],
+  "latency_s": 14.7
+ },
+ {
+  "id": "H23",
+  "category": "law_fact",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": false,
+  "action_ok": null,
+  "ok": false,
+  "output": {
+   "answer": "문서에 없다. 제공된 문서들에서는 근로계약서에 반드시 기재해야 할 구체적인 항목(예: 임금, 근로시간 등)에 대한 규정은 찾아볼 수 없습니다. 다만 근로계약서는 대통령령으로 정하는 ‘근로계약에 관한 중요한 서류’에 포함되어 사업주는 이를 보존해야 한다는 점만 명시되어 있습니다.",
+   "citations": [
+    "근로기준법(법률) 제42조",
+    "근로기준법 시행령(대통령령) 제22조"
+   ],
+   "answerable": false
+  },
+  "tokens": [
+   1821,
+   1034
+  ],
+  "latency_s": 13.6
+ },
+ {
+  "id": "H24",
+  "category": "conflict",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": false,
+  "action_ok": null,
+  "ok": false,
+  "output": {
+   "answer": "문서에 없다. 예시전자 취업규칙 제7조에는 연차 사용 신청을 ‘사용 예정일 3일 전까지 HR 시스템으로 신청’하라고 규정되어 있으나, 제공된 법령 문서들(육아휴직·가족돌봄 관련 대통령령 등)에는 연차 사용 신청 기한에 관한 규정이 없습니다.",
+   "citations": [
+    "예시전자 취업규칙 제7조"
+   ],
+   "answerable": false
+  },
+  "tokens": [
+   2764,
+   1200
+  ],
+  "latency_s": 10.4
+ }
+]
