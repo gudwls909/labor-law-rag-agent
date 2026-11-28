@@ -107,8 +107,9 @@ def build_graph(llm, tools, seen):
     return g.compile()
 
 
-def run(question, user_id, retriever, con, llm=None):
-    """질문 하나. 반환: 최종 답, 도구 호출 기록, 토큰, 비용, 시간"""
+def run(question, user_id, retriever, con, llm=None, on_step=None):
+    """질문 하나. 반환: 최종 답, 도구 호출 기록, 토큰, 비용, 시간
+    on_step(name, args): 도구 호출이 나올 때마다 불린다 (웹 UI 진행 표시용)"""
     from langchain_openai import ChatOpenAI
     llm = llm or ChatOpenAI(model=MODEL)
     tools, seen = make_tools(retriever, con, user_id)
@@ -117,7 +118,14 @@ def run(question, user_id, retriever, con, llm=None):
     msgs = [SystemMessage(SYSTEM.format(today=hrdb.TODAY.isoformat(), user_line=user_line)), HumanMessage(question)]
     t0 = time.time()
     try:
-        state = graph.invoke({"messages": msgs, "final": None, "revisions": 0}, {"recursion_limit": MAX_STEPS})
+        state, n = None, 0
+        for state in graph.stream({"messages": msgs, "final": None, "revisions": 0}, {"recursion_limit": MAX_STEPS},
+                                  stream_mode="values"):
+            new, n = state["messages"][n:], len(state["messages"])
+            for m in new:
+                if on_step and isinstance(m, AIMessage):
+                    for c in m.tool_calls:
+                        on_step(c["name"], c["args"])
         final = state["final"]
         messages = state["messages"]
     except Exception as e:  # 단계 한도 초과, API 오류 → 이 문항의 실패로 기록

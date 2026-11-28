@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR 문서 Agent</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #fff; --text: #1d2330; --muted: #677085; --line: #e2e5ea;
+  --accent: #2f5bd3; --accent-bg: #eaf0ff; --warn: #a15c00; --warn-bg: #fff4e0; --err: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14161b; --panel: #1c1f26; --text: #e6e8ee; --muted: #9aa2b5; --line: #2c313c;
+          --accent: #7fa2ff; --accent-bg: #222c45; --warn: #f0b45a; --warn-bg: #3a2c16; --err: #ff8a80; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.6 system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+       background: var(--bg); color: var(--text); }
+header { padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--panel);
+         display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0; }
+header span { color: var(--muted); font-size: 13px; }
+main { display: grid; grid-template-columns: 280px 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }
+@media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+aside .card + .card { margin-top: 12px; }
+h2 { font-size: 13px; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+select, textarea, button { font: inherit; color: inherit; }
+select, textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); white-space: nowrap; padding: 10px 16px; }
+button:disabled { opacity: .5; cursor: default; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+ul.reqs { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+ul.reqs li { padding: 4px 0; border-top: 1px solid var(--line); }
+#chat { display: flex; flex-direction: column; gap: 12px; min-height: 300px; }
+.q { align-self: flex-end; background: var(--accent-bg); padding: 8px 12px; border-radius: 10px; max-width: 80%; white-space: pre-wrap; }
+.a { white-space: pre-wrap; }
+.steps { font-size: 13px; color: var(--muted); margin: 0 0 8px; padding-left: 18px; }
+.cites { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cite { font-size: 13px; background: var(--accent-bg); color: var(--accent); border: none; }
+.note { font-size: 13px; padding: 6px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); margin-top: 8px; }
+.meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.err { color: var(--err); }
+.examples { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.examples button { font-size: 13px; }
+form { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; }
+form textarea { resize: vertical; min-height: 44px; }
+dialog { max-width: 640px; width: calc(100% - 32px); border: 1px solid var(--line); border-radius: 10px;
+         background: var(--panel); color: var(--text); }
+dialog pre { white-space: pre-wrap; font: inherit; max-height: 60vh; overflow: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>HR 문서 Agent</h1>
+  <span>근로기준법 등 노동 법령 8종 + 예시전자(가상 회사) 취업규칙 · 기준일 2026-12-01 · 데모이며 법률 자문이 아닙니다</span>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h2>직원 (데모 로그인)</h2>
+      <select id="emp"></select>
+      <p class="meta">Agent는 선택한 직원 본인의 정보만 조회·신청할 수 있습니다.</p>
+    </div>
+    <div class="card">
+      <h2>내 HR 정보</h2>
+      <dl id="info"></dl>
+    </div>
+    <div class="card">
+      <h2>휴가 신청 내역</h2>
+      <ul class="reqs" id="reqs"></ul>
+      <p style="margin:8px 0 0"><button id="reset">데모 데이터 초기화</button></p>
+    </div>
+  </aside>
+  <section class="card">
+    <div class="examples" id="examples"></div>
+    <div id="chat"></div>
+    <form id="form">
+      <textarea id="question" maxlength="500" placeholder="예: 입사 1년이 안 됐는데 연차를 쓸 수 있나요?"></textarea>
+      <button class="primary" id="send">질문</button>
+    </form>
+  </section>
+</main>
+<dialog id="dlg"><h3 id="dlg-title"></h3><pre id="dlg-text"></pre><form method="dialog"><button>닫기</button></form></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const EXAMPLES = [
+  "입사 1년이 안 됐는데 연차를 쓸 수 있나요?",
+  "제 남은 연차는 며칠인가요?",
+  "12월 10일에 연차 하루 신청해 주세요.",
+  "배우자 출산휴가는 며칠인가요?",
+  "회사 식대는 얼마인가요?",
+];
+const STEP = {
+  search_documents: a => `조문 검색: “${a.query}”`,
+  get_article: a => `조문 읽기: ${a.reference}`,
+  get_my_employee_info: () => "내 HR 정보 조회",
+  list_my_leave_requests: () => "휴가 신청 내역 조회",
+  request_my_leave: a => `휴가 신청: ${a.leave_type} ${a.start_date} ${a.days}일`,
+  submit_answer: () => "답변 제출 → 인용 검증",
+};
+const LABELS = { emp_id: "사번", name: "이름", team: "팀", hire_date: "입사일", attendance_rate: "출근율",
+  annual_granted: "부여 연차", annual_used: "사용 연차", annual_remaining: "잔여 연차", on_probation: "수습 중", status: "상태" };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+async function loadEmployees() {
+  const list = await (await fetch("/api/employees")).json();
+  for (const e of list) $("emp").append(new Option(`${e.emp_id} ${e.name} · ${e.team}${e.status !== "재직" ? " (" + e.status + ")" : ""}`, e.emp_id));
+  await loadMe();
+}
+
+async function loadMe() {
+  const r = await (await fetch("/api/me/" + $("emp").value)).json();
+  $("info").replaceChildren(...Object.entries(LABELS).flatMap(([k, label]) => {
+    let v = r.employee[k];
+    if (k === "on_probation") v = v ? "예" : "아니요";
+    if (k === "attendance_rate") v = Math.round(v * 100) + "%";
+    return [el("dt", null, label), el("dd", null, String(v))];
+  }));
+  $("reqs").replaceChildren(...(r.leave_requests.length
+    ? r.leave_requests.map(q => el("li", null, `${q.leave_type} ${q.start_date} ${q.days}일 · ${q.status}`))
+    : [el("li", "meta", "없음")]));
+}
+
+async function showArticle(id) {
+  const r = await fetch("/api/article?id=" + encodeURIComponent(id));
+  if (!r.ok) return;
+  const c = await r.json();
+  $("dlg-title").textContent = `${c.id} ${c.title || ""}`;
+  $("dlg-text").textContent = `시행 ${c.effective}\n\n${c.text}`;
+  $("dlg").showModal();
+}
+
+async function ask(question) {
+  $("chat").append(el("div", "q", question));
+  const box = el("div"), steps = el("ol", "steps"), answer = el("div", "a", "생각 중…");
+  box.append(steps, answer);
+  $("chat").append(box);
+  $("send").disabled = true;
+  try {
+    const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, user_id: $("emp").value }) });
+    if (!res.ok) { answer.className = "a err"; answer.textContent = (await res.json()).detail; return; }
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        const ev = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
+        if (ev.type === "step") steps.append(el("li", null, (STEP[ev.tool] || (() => ev.tool))(ev.args || {})));
+        else render(box, answer, ev);
+      }
+    }
+  } catch (e) {
+    answer.className = "a err"; answer.textContent = "연결 오류: " + e;
+  } finally {
+    $("send").disabled = false;
+    loadMe();  // 휴가 신청이 있었으면 반영
+  }
+}
+
+function render(box, answer, ev) {
+  if (ev.error && !ev.answer) { answer.className = "a err"; answer.textContent = "오류: " + ev.error; return; }
+  answer.textContent = ev.answer;
+  if (ev.answerable === false) box.append(el("div", "note", "문서와 HR 정보에서 근거를 찾지 못한 질문입니다. 인사팀에 문의하세요."));
+  if (ev.citations.length) {
+    const cites = el("div", "cites");
+    for (const c of ev.citations) {
+      const b = el("button", "cite", c.text);
+      b.onclick = () => showArticle(c.id || c.text);
+      cites.append(b);
+    }
+    box.append(cites);
+  }
+  box.append(el("div", "meta", `${ev.latency_s}초 · $${ev.cost_usd}`));
+}
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const q = $("question").value.trim();
+  if (!q || $("send").disabled) return;
+  $("question").value = "";
+  ask(q);
+};
+$("question").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); } };
+$("emp").onchange = () => { $("chat").replaceChildren(); loadMe(); };
+$("reset").onclick = async () => { await fetch("/api/reset", { method: "POST" }); loadMe(); };
+for (const q of EXAMPLES) { const b = el("button", null, q); b.onclick = () => { if (!$("send").disabled) ask(q); }; $("examples").append(b); }
+loadEmployees();
+</script>
+</body>
+</html>

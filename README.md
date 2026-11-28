@@ -11,12 +11,21 @@
 
 ```bash
 conda create -n hr-agent python=3.11 && conda activate hr-agent
-pip install openai python-dotenv numpy pytest langgraph langchain-openai
+pip install openai python-dotenv numpy pytest langgraph langchain-openai fastapi uvicorn
 cp .env.example .env        # OPENAI_API_KEY
-pytest                      # 78개, API 호출 없음 (가짜 LLM)
+pytest                      # 83개, API 호출 없음 (가짜 LLM)
 python -m hr.agent "입사 1년이 안 됐는데 연차 쓸 수 있나요?" E001
 python eval/run_agent.py --split dev --tag v2
+uvicorn web.app:app --port 8000   # 웹 서비스 → http://localhost:8000
 ```
+
+## 웹 서비스 (`web/`)
+
+- 데모 직원(E001~E007)을 골라 질문한다. Agent는 고른 직원 본인의 정보만 조회·신청할 수 있다 (사번은 코드가 고정).
+- Agent가 쓰는 도구(조문 검색, 조문 읽기, HR 조회, 휴가 신청)를 **실시간으로** 보여준다. 답 하나에 평균 약 30초 걸려서 진행 과정을 보여주는 게 필요했다.
+- 인용한 조문을 누르면 원문이 뜬다. 근거가 없으면 "인사팀에 문의" 안내가 붙는다.
+- 공개 배포용 비용 상한: 하루 전체 예산 `DAILY_BUDGET_USD`(기본 $2), IP당 하루 `PER_IP_DAILY`(기본 30)개. 질문은 500자까지.
+- shortcut: HR DB는 SQLite 파일 하나를 방문자가 같이 쓴다(데모 데이터, 초기화 버튼 있음). 실제 사용자 계정이 생기면 Postgres로.
 
 ## 데이터
 
@@ -40,4 +49,5 @@ python eval/run_agent.py --split dev --tag v2
 - [x] 베이스라인 (dev): 문서 없는 LLM 14/32 (2026 개정 조문 0/3, 옛 법으로 답함), 키워드 검색 23/32, 임베딩 21/32, 둘 다 23/32. 실행·직원 정보·충돌·참조 따라가기에서 막힘 ([기록 4번](docs/troubleshooting_log.md))
 - [x] Agent (`hr/agent.py`, LangGraph): 도구 5개 + 인용 검증(읽은 조문만 인용 가능). 본인 정보만 조회·신청하도록 코드로 강제. **dev 30/32** (키워드 검색 + LLM 23/32), 실행·직원 질문 전부 정답 ([기록 5번](docs/troubleshooting_log.md))
 - [x] held-out 평가 (`eval/summarize.py`)
-- [ ] 서비스 (웹 UI, Postgres)
+- [x] 웹 서비스 (`web/`, FastAPI + 진행 과정 스트리밍 UI)
+- [ ] 배포 (공개 URL)

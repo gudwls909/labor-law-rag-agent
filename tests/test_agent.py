@@ -61,3 +61,11 @@ def test_leave_request_is_scoped_to_asking_user(con):
 def test_no_user_cannot_read_hr(con):
     r = run(con, [call("get_my_employee_info"), call("submit_answer", answer="모름", citations=[], answerable=False)], user=None)
     assert r["steps"][0]["tool"] == "get_my_employee_info" and r["final"]["answerable"] is False
+
+
+def test_on_step_reports_each_tool_call_in_order(con):
+    seen = []
+    agent.run("질문", "E002", RET, con, on_step=lambda name, args: seen.append(name),
+              llm=FakeLLM(messages=iter([call("get_article", reference="근로기준법 제60조"),
+                                         call("submit_answer", answer="16일", citations=["근로기준법 제60조"], answerable=True)])))
+    assert seen == ["get_article", "submit_answer"]
