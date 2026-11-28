@@ -3,7 +3,9 @@
 한국 노동 관계 법령과 (가상) 회사 취업규칙을 근거로 인사·노무 질문에 **조문을 인용해** 답하고,
 휴가 신청 같은 업무를 HR 시스템 도구로 실행하는 Agent. 근거가 실제로 맞는지, 모르는 것을 모른다고 하는지까지 평가한다.
 
-> 진행 중. 데모·평가용이며 법률 자문이 아니다.
+> **데모: https://hr.hyungjinkim.dev** (데모 직원을 골라 질문. 답 하나에 30초 안팎)
+>
+> 데모·평가용이며 법률 자문이 아니다.
 >
 > **held-out (24문항, 3회 반복, 규칙을 먼저 커밋)**: Agent **22.3/24**, 키워드 검색 + LLM 17.0, 임베딩 16.0, 문서 없는 LLM 8.7. Agent − 키워드 문항당 차이 +0.22, 95% CI [+0.03, +0.43]. Agent는 실행·직원 질문을 전부 맞혔고, 답이 없는 질문에서 3번 중 1번꼴로 일반 정보를 덧붙여 답하려 했다 ([기록 6번](docs/troubleshooting_log.md))
 
@@ -50,4 +52,4 @@ uvicorn web.app:app --port 8000   # 웹 서비스 → http://localhost:8000
 - [x] Agent (`hr/agent.py`, LangGraph): 도구 5개 + 인용 검증(읽은 조문만 인용 가능). 본인 정보만 조회·신청하도록 코드로 강제. **dev 30/32** (키워드 검색 + LLM 23/32), 실행·직원 질문 전부 정답 ([기록 5번](docs/troubleshooting_log.md))
 - [x] held-out 평가 (`eval/summarize.py`)
 - [x] 웹 서비스 (`web/`, FastAPI + 진행 과정 스트리밍 UI)
-- [ ] 배포 (공개 URL)
+- [x] 배포: https://hr.hyungjinkim.dev (1GB VM, systemd, 메모리 상한 350MB, Cloudflare Tunnel)
