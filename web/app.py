@@ -72,6 +72,7 @@ def employees():
 @app.get("/api/me/{emp_id}")
 def me(emp_id: str):
     con = hrdb.connect()
+    _daily_clear(con)
     e = hrdb.get_employee(con, emp_id)
     if "error" in e:
         raise HTTPException(404, e["error"])
@@ -86,15 +87,24 @@ def article(id: str):
     return c
 
 
-@app.post("/api/reset")
-def reset():
-    hrdb.reset()
-    return {"ok": True}
+_cleared_day = None
+
+
+def _daily_clear(con):
+    """방문자들이 만든 데모 휴가 신청을 하루에 한 번 지운다 (누구나 누르는 초기화 버튼 대신).
+    직원 정보는 신청으로 바뀌지 않으니 신청 내역만 지우면 시드 상태로 돌아간다."""
+    global _cleared_day
+    with _lock:
+        if _cleared_day != dt.date.today():
+            con.execute("DELETE FROM leave_requests")
+            con.commit()
+            _cleared_day = dt.date.today()
 
 
 @app.post("/api/ask")
 def ask(body: Ask, request: Request):
     con = hrdb.connect()
+    _daily_clear(con)
     if body.user_id and "error" in hrdb.get_employee(con, body.user_id):
         raise HTTPException(400, "없는 사번")
     reason = _admit(request.client.host if request.client else "?")

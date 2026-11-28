@@ -42,3 +42,13 @@ def test_per_ip_limit_and_daily_budget(client, monkeypatch):
 
 def test_article_lookup_accepts_alias(client):
     assert client.get("/api/article", params={"id": "취업규칙 제7조"}).json()["id"] == "예시전자 취업규칙(사내규정) 제7조"
+
+
+def test_demo_requests_cleared_once_per_day_and_no_public_reset(client, monkeypatch):
+    con = web.hrdb.connect()
+    web.hrdb.request_leave(con, "E002", "연차", "2026-12-10", 1)
+    monkeypatch.setattr(web, "_cleared_day", None)  # 어제 지운 상태라고 가정 → 오늘 첫 요청에서 지운다
+    assert client.get("/api/me/E002").json()["leave_requests"] == []
+    web.hrdb.request_leave(con, "E002", "연차", "2026-12-10", 1)
+    assert len(client.get("/api/me/E002").json()["leave_requests"]) == 1  # 같은 날에는 다시 지우지 않는다
+    assert client.post("/api/reset").status_code in (404, 405)

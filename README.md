@@ -13,7 +13,7 @@
 conda create -n hr-agent python=3.11 && conda activate hr-agent
 pip install openai python-dotenv numpy pytest langgraph langchain-openai fastapi uvicorn
 cp .env.example .env        # OPENAI_API_KEY
-pytest                      # 83개, API 호출 없음 (가짜 LLM)
+pytest                      # 84개, API 호출 없음 (가짜 LLM)
 python -m hr.agent "입사 1년이 안 됐는데 연차 쓸 수 있나요?" E001
 python eval/run_agent.py --split dev --tag v2
 uvicorn web.app:app --port 8000   # 웹 서비스 → http://localhost:8000
@@ -25,7 +25,7 @@ uvicorn web.app:app --port 8000   # 웹 서비스 → http://localhost:8000
 - Agent가 쓰는 도구(조문 검색, 조문 읽기, HR 조회, 휴가 신청)를 **실시간으로** 보여준다. 답 하나에 평균 약 30초 걸려서 진행 과정을 보여주는 게 필요했다.
 - 인용한 조문을 누르면 원문이 뜬다. 근거가 없으면 "인사팀에 문의" 안내가 붙는다.
 - 공개 배포용 비용 상한: 하루 전체 예산 `DAILY_BUDGET_USD`(기본 $2), IP당 하루 `PER_IP_DAILY`(기본 30)개. 질문은 500자까지.
-- shortcut: HR DB는 SQLite 파일 하나를 방문자가 같이 쓴다(데모 데이터, 초기화 버튼 있음). 실제 사용자 계정이 생기면 Postgres로.
+- shortcut: HR DB는 SQLite 파일 하나를 방문자가 같이 쓴다. 데모 휴가 신청은 매일 자동으로 지운다 (누구나 누르는 초기화 버튼은 남의 내역까지 지워서 뺐다). 실제 사용자 계정이 생기면 Postgres로.
 
 ## 데이터
 

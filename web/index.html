@@ -72,7 +72,7 @@ dialog pre { white-space: pre-wrap; font: inherit; max-height: 60vh; overflow: a
     <div class="card">
       <h2>휴가 신청 내역</h2>
       <ul class="reqs" id="reqs"></ul>
-      <p style="margin:8px 0 0"><button id="reset">데모 데이터 초기화</button></p>
+      <p class="meta">데모 신청 내역은 다른 방문자와 함께 쓰며 매일 자동으로 지워집니다.</p>
     </div>
   </aside>
   <section class="card">
@@ -190,7 +190,6 @@ $("form").onsubmit = e => {
 };
 $("question").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); } };
 $("emp").onchange = () => { $("chat").replaceChildren(); loadMe(); };
-$("reset").onclick = async () => { await fetch("/api/reset", { method: "POST" }); loadMe(); };
 for (const q of EXAMPLES) { const b = el("button", null, q); b.onclick = () => { if (!$("send").disabled) ask(q); }; $("examples").append(b); }
 loadEmployees();
 </script>
