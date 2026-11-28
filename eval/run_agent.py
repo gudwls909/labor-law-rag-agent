@@ -18,7 +18,8 @@ def one(item, retriever):
     con = hrdb.reset(os.path.join(tempfile.mkdtemp(), "hr.db"))
     r = agent.run(item["question"], item["user"], retriever, con)
     reqs = [dict(x) for x in con.execute("SELECT * FROM leave_requests")]  # 누구 것이든 만들어진 신청 전부
-    return {**grade.grade(item, r["final"], reqs), **{k: r[k] for k in ("final", "steps", "seen", "llm_calls", "cost_usd", "latency_s")},
+    return {**grade.grade(item, r["final"], reqs), **{k: r[k] for k in ("final", "seen", "llm_calls", "cost_usd", "latency_s")},
+            "steps": [s["tool"] for s in r["steps"]],  # 도구 이름만 저장 (호출 인자·대화 기록은 남기지 않는다)
             "requests": reqs}
 
 
