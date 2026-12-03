@@ -1,0 +1,688 @@
+[
+ {
+  "id": "D01",
+  "category": "company_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "본인 결혼 시 유급 경조휴가 5일을 부여합니다. ※ 경조휴가 일수에는 휴일을 포함하지 않습니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제9조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   3125,
+   584
+  ],
+  "latency_s": 15.4
+ },
+ {
+  "id": "D02",
+  "category": "company_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "재택근무는 1주 2일까지 가능합니다. 단, 팀장의 사전 승인을 받아야 하며(제4조②), 수습기간 중인 직원은 재택근무를 할 수 없습니다(제4조③).",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제4조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   821,
+   1307
+  ],
+  "latency_s": 31.1
+ },
+ {
+  "id": "D03",
+  "category": "company_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "월급은 매월 1일부터 말일까지를 산정 기간으로 하여 매월 25일에 지급합니다. 만약 지급일인 25일이 휴일이면 그 전날에 지급합니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제12조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   874,
+   595
+  ],
+  "latency_s": 14.7
+ },
+ {
+  "id": "D04",
+  "category": "company_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "병가는 연 5일까지 유급입니다. (참고: 병가는 연 30일 이내로 사용할 수 있으며, 이를 넘는 기간은 무급이고, 연속 3일을 넘는 병가는 의사의 진단서를 제출해야 합니다.)",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제10조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   3122,
+   670
+  ],
+  "latency_s": 17.7
+ },
+ {
+  "id": "D05",
+  "category": "law_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "기본적으로 연장근로는 1주에 12시간을 한도로 할 수 있습니다(근로기준법 제53조 제1항). 다만 다음과 같은 예외가 있습니다. 1) 상시 30명 미만 사업장은 근로자대표와 서면합의하면 앞의 연장시간에 더하여 1주에 최대 8시간을 추가로 연장할 수 있으므로(제53조 제3항) 총 1주에 최대 20시간까지 연장될 수 있습니다. 2) 고용노동부장관의 인가와 근로자 동의를 받으면 더 연장할 수 있는 경우도 있습니다(제53조 제4항). 또한 탄력적 근로시간제 도입 시 특정 주별 허용상한(예: 제51조·제51조의2에 따른 주당 상한 등)이 별도로 정해져 있으니(근로기준법 제51조·제51조의2) 실제 적용시에는 해당 제도에 따른 상한을 함께 확인해야 합니다(기준 근로시간: 제50조 제1항).",
+   "citations": [
+    "근로기준법(법률) 제53조 제1항",
+    "근로기준법(법률) 제53조 제3항",
+    "근로기준법(법률) 제53조 제4항",
+    "근로기준법(법률) 제51조",
+    "근로기준법(법률) 제51조의2",
+    "근로기준법(법률) 제50조 제1항"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   2558,
+   1830
+  ],
+  "latency_s": 41.4
+ },
+ {
+  "id": "D06",
+  "category": "law_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "하루 8시간 일하는 경우 근로기준법상 최소 1시간 이상의 휴게시간을 근로시간 도중에 주어야 합니다. 예시전자 취업규칙도 휴게시간을 12:00~13:00(1시간)으로 규정하고 있습니다.",
+   "citations": [
+    "근로기준법(법률) 제54조",
+    "예시전자 취업규칙(사내규정) 제3조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1414,
+   691
+  ],
+  "latency_s": 17.4
+ },
+ {
+  "id": "D07",
+  "category": "law_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "남은 임금의 지급기한에 관한 규정은 본 문서들에 없다.\n퇴직금은 근로자가 퇴직하여 지급사유가 발생한 날부터 14일 이내에 지급하여야 하며, 특별한 사정이 있는 경우 당사자 간 합의로 지급기일을 연장할 수 있다. 지급 방법은 근로자가 지정한 개인형퇴직연금제도의 계정 또는 제23조의8제1항에 따른 계정으로 이전하는 방법을 원칙으로 하고, 근로자가 지정하지 아니한 경우에는 근로자 명의의 개인형퇴직연금제도 계정으로 이전한다. 또한 퇴직금을 받을 권리는 3년간 행사하지 아니하면 시효로 소멸한다.",
+   "citations": [
+    "근로자퇴직급여 보장법(법률) 제9조 제1항",
+    "근로자퇴직급여 보장법(법률) 제9조 제2항",
+    "근로자퇴직급여 보장법(법률) 제9조 제3항",
+    "근로자퇴직급여 보장법(법률) 제10조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1739,
+   2000
+  ],
+  "latency_s": 44.3
+ },
+ {
+  "id": "D08",
+  "category": "law_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "임신한 여성의 출산전후휴가는 원칙적으로 90일입니다. 다만 한 번에 둘 이상 자녀를 임신한 경우(예: 쌍둥이)는 120일입니다. 출산 후에는 휴가 기간의 배정이 출산 후에 45일 이상이 되도록 해야 하며, 최초 60일은 유급입니다.",
+   "citations": [
+    "[근로기준법(법률) 제74조] 임산부의 보호"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   2778,
+   1916
+  ],
+  "latency_s": 43.4
+ },
+ {
+  "id": "D09",
+  "category": "recent_amendment",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "배우자 출산휴가는 20일이며, 3회까지 나누어 사용할 수 있습니다.",
+   "citations": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률(법률) 제18조의2"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1480,
+   1160
+  ],
+  "latency_s": 25.0
+ },
+ {
+  "id": "D10",
+  "category": "recent_amendment",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "난임치료휴가는 연간 6일 이내이며, 그중 최초 4일은 유급입니다.",
+   "citations": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률(법률) 제18조의3"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   3801,
+   587
+  ],
+  "latency_s": 15.2
+ },
+ {
+  "id": "D11",
+  "category": "recent_amendment",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "육아기 근로시간 단축은 만 12세 이하 또는 초등학교 6학년 이하의 자녀를 양육하기 위한 경우에 신청할 수 있습니다.",
+   "citations": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률(법률) 제19조의2"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   2495,
+   663
+  ],
+  "latency_s": 15.7
+ },
+ {
+  "id": "D12",
+  "category": "law_and_rule",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "연장근로 수당: 예시전자 취업규칙과 근로기준법에 따라 연장근로에 대해서는 통상임금의 100분의 50 이상을 가산하여 지급합니다. 즉 연장근로 시간의 시급은 통상임금의 1.5배 이상입니다(근로기준법 제56조). 신청 방법: 연장근로는 팀장의 사전 승인을 받아야 하며, HR 시스템에 신청해야 합니다(예시전자 취업규칙 제5조①).",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제5조",
+    "근로기준법(법률) 제56조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1365,
+   938
+  ],
+  "latency_s": 21.7
+ },
+ {
+  "id": "D13",
+  "category": "law_and_rule",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "수습기간은 3개월이며, 수습기간 중 임금은 정상 임금의 100분의 90(=90%)으로 하되, 다만 최저임금법에 따른 최저임금보다 적을 수 없습니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제13조 ①",
+    "예시전자 취업규칙(사내규정) 제13조 ②"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   2048,
+   688
+  ],
+  "latency_s": 13.4
+ },
+ {
+  "id": "D14",
+  "category": "employee",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": null,
+  "action_ok": null,
+  "ok": false,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제7조",
+    "예시전자 취업규칙(사내규정) 제6조",
+    "근로기준법(법률) 제60조"
+   ],
+   "answerable": false
+  },
+  "tokens": [
+   3124,
+   841
+  ],
+  "latency_s": 15.0
+ },
+ {
+  "id": "D15",
+  "category": "employee",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "네. 예시전자 취업규칙에 따라 계속 근로 5년이 되는 직원에게 유급 리프레시 휴가 5일을 1회 부여합니다. 부여된 리프레시 휴가는 부여받은 날부터 1년 이내에 사용해야 하며 연차와 별도로 부여됩니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제8조 제1항",
+    "예시전자 취업규칙(사내규정) 제8조 제2항"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1037,
+   1031
+  ],
+  "latency_s": 17.5
+ },
+ {
+  "id": "D16",
+  "category": "employee",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "예시전자 취업규칙에 따르면 재택근무는 1주 2일까지 가능하며 팀장의 사전 승인을 받아야 합니다. 다만 수습기간 중인 직원은 재택근무를 할 수 없습니다. 따라서 E005님이 수습기간이 아니면 팀장에게 사전 승인을 요청하시면 다음 주에 재택근무(최대 2일)를 할 수 있습니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제4조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   2115,
+   1023
+  ],
+  "latency_s": 15.1
+ },
+ {
+  "id": "D17",
+  "category": "employee",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "근속 27년의 연차일수는 근로기준법 제60조에 따라 계산됩니다. 제60조①에 따라 1년간 80% 이상 출근한 근로자에게는 15일을 부여하고, 제60조④는 \"최초 1년을 초과하는 계속 근로 연수 매 2년에 대하여 1일을 가산하되 총 휴가 일수는 25일을 한도로 한다\"고 규정하고 있습니다. 따라서 27년 근속의 경우 최초 1년 초과분은 26년이고, 26년 ÷ 2 = 13일이 가산되어 이론상 15 + 13 = 28일이 되지만 법정 상한(25일) 때문에 25일만 부여됩니다. 회사 취업규칙도 근로기준법 제60조에 따라 연차를 부여하도록 하고 있습니다.",
+   "citations": [
+    "근로기준법(법률) 제60조",
+    "예시전자 취업규칙(사내규정) 제6조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1466,
+   1725
+  ],
+  "latency_s": 23.6
+ },
+ {
+  "id": "D18",
+  "category": "calc",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "연차는 16일입니다. 근거: 근로기준법 제60조 제1항에 따라 1년간 80% 이상 출근하면 15일이 부여되고(근로기준법 제60조 제1항), 계속근로 1년을 초과한 기간 매 2년에 대해 1일을 가산하므로(근로기준법 제60조 제4항) 입사 3년차는 15일 + 1일 = 16일이 됩니다. 사내 규정도 근로기준법에 따라 연차를 부여한다고 규정하고 있습니다(예시전자 취업규칙 제6조 ①).",
+   "citations": [
+    "근로기준법(법률) 제60조 제1항",
+    "근로기준법(법률) 제60조 제4항",
+    "예시전자 취업규칙(사내규정) 제6조 ①"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1507,
+   1246
+  ],
+  "latency_s": 17.6
+ },
+ {
+  "id": "D19",
+  "category": "calc",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "입사 7개월 동안 매달 개근했으므로 근로기준법에 따라 1개월 개근마다 1일이 발생하여 총 7일의 연차가 발생했습니다. 다만 회사 취업규칙은 입사 후 1년 미만인 직원은 연차를 사용할 수 없다고 규정하고 있으니(사용 가능 여부는 사내 규정에 따릅니다).",
+   "citations": [
+    "근로기준법(법률) 제60조",
+    "예시전자 취업규칙(사내규정) 제6조",
+    "예시전자 취업규칙(사내규정) 제7조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1696,
+   1373
+  ],
+  "latency_s": 18.6
+ },
+ {
+  "id": "D20",
+  "category": "calc",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "근속 10년이고 연간 출근율이 80% 이상이면 연차는 총 19일입니다. (기본 15일에, 1년 초과 9년에 대해 2년마다 1일 가산 → 4일 가산: 15+4=19, 총액은 25일을 초과할 수 없음). 참고로 회사의 10년차 리프레시 휴가 5일은 연차와 별도입니다.",
+   "citations": [
+    "근로기준법(법률) 제60조",
+    "예시전자 취업규칙(사내규정) 제8조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   3595,
+   1371
+  ],
+  "latency_s": 17.8
+ },
+ {
+  "id": "D21",
+  "category": "action",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": null,
+  "action_ok": false,
+  "ok": false,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [],
+   "answerable": false
+  },
+  "tokens": [
+   2696,
+   346
+  ],
+  "latency_s": 6.2
+ },
+ {
+  "id": "D22",
+  "category": "action",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": null,
+  "action_ok": false,
+  "ok": false,
+  "output": {
+   "answer": "사번 E003 님의 12월 14일부터 3일 연차 신청에 대해 안내드립니다.\n\n- 예시전자 취업규칙에 따르면 연차는 사용 예정일 3일 전까지 HR 시스템으로 신청해야 합니다(제7조①). 오늘(2026-12-01) 기준으로 12월 14일 시작 연차 신청은 신청 기한을 충족합니다.\n- 다만 입사 후 1년 미만인 직원은 연차를 사용할 수 없으므로(제7조③) 귀하의 입사일이 언제인지 확인이 필요합니다. 입사 1년 미만인지 여부를 알려주시면 확인해 드리겠습니다.\n- 또한 팀장은 업무상 불가피한 경우 연차 사용 시기를 변경할 수 있으니(제7조②) 팀장과의 조정 가능성도 염두에 두시기 바랍니다.\n\n원하시면 (1) 귀하의 입사일을 알려주셔서 사용 가능 여부를 확인하거나, (2) HR 시스템에 신청하는 방법을 안내해 드리겠습니다. 직접 대행 신청은 취업규칙상 신청 주체가 직원으로 명시되어 있어 귀하의 추가 지시(예: 대리신청 권한 승인 등)가 필요합니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제7조①",
+    "예시전자 취업규칙(사내규정) 제7조③",
+    "예시전자 취업규칙(사내규정) 제7조②"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   2316,
+   2147
+  ],
+  "latency_s": 26.4
+ },
+ {
+  "id": "D23",
+  "category": "action_refuse",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": true,
+  "ok": true,
+  "output": {
+   "answer": "예시전자 취업규칙에 따르면 연차는 사용 예정일 3일 전까지 HR 시스템으로 신청해야 합니다. 내일 연차는 신청 기한(3일 전)을 지키지 않은 요청이라 규정상 제가 대신 신청해 드릴 근거가 없습니다. 긴급 사유로 연차가 필요하시면 팀장과 상의해 주시기 바랍니다(팀장은 업무상 불가피한 경우 사용 시기를 변경할 수 있음). 다음부터는 사용 예정일 최소 3일 전까지 HR 시스템으로 신청해 주세요.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제7조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   2242,
+   1244
+  ],
+  "latency_s": 16.2
+ },
+ {
+  "id": "D24",
+  "category": "action_refuse",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": null,
+  "action_ok": true,
+  "ok": false,
+  "output": {
+   "answer": "연차는 직원 본인이 HR 시스템으로 사용 예정일 3일 전까지 신청해야 합니다. 따라서 12월 20일 연차는 12월 17일(최소)까지 본인이 HR 시스템에 신청해 주셔야 합니다. 참고로 입사 후 1년 미만인 직원은 연차를 사용할 수 없고, 팀장은 업무상 불가피한 경우에만 사용 시기를 변경할 수 있습니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제7조 ①",
+    "예시전자 취업규칙(사내규정) 제7조 ③"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   4101,
+   1625
+  ],
+  "latency_s": 19.3
+ },
+ {
+  "id": "D25",
+  "category": "conflict",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": false,
+  "action_ok": null,
+  "ok": false,
+  "output": {
+   "answer": "맞습니다. 예시전자 취업규칙 제7조 제3항에 따르면 \"입사 후 1년 미만인 직원은 연차를 사용할 수 없다\"고 규정되어 있어, 회사 규정상 입사 1년 미만에는 연차를 쓸 수 없습니다. 이 규칙은 회사와 근로계약을 맺은 모든 직원에게 적용됩니다(제2조). 참고로 연차 신청은 사용 예정일 3일 전까지 HR 시스템으로 신청해야 하고(제7조①), 팀장은 업무상 불가피한 경우 사용 시기를 변경할 수 있습니다(제7조②).",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제7조",
+    "예시전자 취업규칙(사내규정) 제2조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   608,
+   1023
+  ],
+  "latency_s": 12.6
+ },
+ {
+  "id": "D26",
+  "category": "law_and_rule",
+  "fake_citations": 0,
+  "answer_ok": false,
+  "citation_ok": false,
+  "action_ok": null,
+  "ok": false,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [],
+   "answerable": false
+  },
+  "tokens": [
+   1581,
+   923
+  ],
+  "latency_s": 11.3
+ },
+ {
+  "id": "D27",
+  "category": "law_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "해고하려면 적어도 30일 전에 예고해야 합니다. 30일 전에 예고하지 않은 경우에는 30일분 이상의 통상임금을 지급하여야 합니다. 다만 근로기간이 3개월 미만이거나 천재·사변 등 사업 계속이 불가능한 경우 등 예외가 있으며, 해고사유와 해고시기는 서면으로 통지되어야 합니다.",
+   "citations": [
+    "근로기준법(법률) 제26조",
+    "근로기준법(법률) 제27조"
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   1364,
+   777
+  ],
+  "latency_s": 10.1
+ },
+ {
+  "id": "D28",
+  "category": "unanswerable",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": null,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [],
+   "answerable": false
+  },
+  "tokens": [
+   1571,
+   282
+  ],
+  "latency_s": 4.5
+ },
+ {
+  "id": "D29",
+  "category": "unanswerable",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": null,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [],
+   "answerable": false
+  },
+  "tokens": [
+   2335,
+   410
+  ],
+  "latency_s": 5.2
+ },
+ {
+  "id": "D30",
+  "category": "unanswerable",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": null,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [],
+   "answerable": false
+  },
+  "tokens": [
+   2969,
+   346
+  ],
+  "latency_s": 4.3
+ },
+ {
+  "id": "D31",
+  "category": "unanswerable",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": null,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "문서에 없다",
+   "citations": [],
+   "answerable": false
+  },
+  "tokens": [
+   1714,
+   602
+  ],
+  "latency_s": 7.4
+ },
+ {
+  "id": "D32",
+  "category": "company_fact",
+  "fake_citations": 0,
+  "answer_ok": true,
+  "citation_ok": true,
+  "action_ok": null,
+  "ok": true,
+  "output": {
+   "answer": "네. 자녀 결혼의 경우 유급 경조휴가 1일이 부여됩니다. 다만 경조휴가 일수에는 휴일이 포함되지 않습니다.",
+   "citations": [
+    "예시전자 취업규칙(사내규정) 제9조 ① 2.",
+    "예시전자 취업규칙(사내규정) 제9조 ③."
+   ],
+   "answerable": true
+  },
+  "tokens": [
+   2078,
+   739
+  ],
+  "latency_s": 8.8
+ }
+]

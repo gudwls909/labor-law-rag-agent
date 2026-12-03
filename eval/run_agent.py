@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from hr import agent, grade, hrdb  # noqa: E402
+from hr import agent, grade, hrdb, tools  # noqa: E402
 from hr.retrieval import Retriever  # noqa: E402
 
 
@@ -41,9 +41,12 @@ if __name__ == "__main__":
     ap.add_argument("--split", default="dev")
     ap.add_argument("--tag", default="v1")
     ap.add_argument("--retrieval", default="hybrid")
+    ap.add_argument("--expand", default=None, help="out: 조문 참조 그래프로 검색 결과 확장 (v3)")
+    ap.add_argument("--refs", action="store_true", help="도구 출력에 참조 조문 목록을 붙임 (v3 실험)")
     a = ap.parse_args()
+    tools.SHOW_REFS = a.refs
     items = [json.loads(l) for l in open(os.path.join(ROOT, "data", "eval", f"{a.split}.jsonl"), encoding="utf-8")]
-    retriever = Retriever(a.retrieval)
+    retriever = Retriever(a.retrieval, expand=a.expand)
     with ThreadPoolExecutor(8) as ex:
         results = list(ex.map(lambda it: one(it, retriever), items))
     path = os.path.join(ROOT, "eval", "results", f"agent_{a.tag}_{a.split}.json")

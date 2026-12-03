@@ -73,6 +73,7 @@ if __name__ == "__main__":
     ap.add_argument("--mode", choices=["none", "bm25", "embed", "hybrid"], required=True)
     ap.add_argument("--split", default="dev")
     ap.add_argument("--k", type=int, default=5)
+    ap.add_argument("--expand", default=None, help="out: 조문 참조 그래프로 검색 결과 확장")
     ap.add_argument("--tag", default="", help="반복 실행 구분 (예: r0)")
     ap.add_argument("--regrade", action="store_true", help="저장된 답을 LLM 호출 없이 다시 채점 (채점 기준을 고쳤을 때)")
     a = ap.parse_args()
@@ -86,7 +87,7 @@ if __name__ == "__main__":
         summarize(results)
         sys.exit()
     client = OpenAI()
-    retriever = None if a.mode == "none" else Retriever(a.mode, client=client)
+    retriever = None if a.mode == "none" else Retriever(a.mode, client=client, expand=a.expand)
     with ThreadPoolExecutor(8) as ex:
         results = list(ex.map(lambda it: ask(client, retriever, it, a.k), items))
     os.makedirs(os.path.join(ROOT, "eval", "results"), exist_ok=True)

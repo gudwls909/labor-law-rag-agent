@@ -15,7 +15,7 @@
 conda create -n hr-agent python=3.11 && conda activate hr-agent
 pip install openai python-dotenv numpy pytest langgraph langchain-openai fastapi uvicorn
 cp .env.example .env        # OPENAI_API_KEY
-pytest                      # 84개, API 호출 없음 (가짜 LLM)
+pytest                      # 91개, API 호출 없음 (가짜 LLM)
 python -m hr.agent "입사 1년이 안 됐는데 연차 쓸 수 있나요?" E001
 python eval/run_agent.py --split dev --tag v2
 uvicorn web.app:app --port 8000   # 웹 서비스 → http://localhost:8000
@@ -51,5 +51,6 @@ uvicorn web.app:app --port 8000   # 웹 서비스 → http://localhost:8000
 - [x] 베이스라인 (dev): 문서 없는 LLM 14/32 (2026 개정 조문 0/3, 옛 법으로 답함), 키워드 검색 23/32, 임베딩 21/32, 둘 다 23/32. 실행·직원 정보·충돌·참조 따라가기에서 막힘 ([기록 4번](docs/troubleshooting_log.md))
 - [x] Agent (`hr/agent.py`, LangGraph): 도구 5개 + 인용 검증(읽은 조문만 인용 가능). 본인 정보만 조회·신청하도록 코드로 강제. **dev 30/32** (키워드 검색 + LLM 23/32), 실행·직원 질문 전부 정답 ([기록 5번](docs/troubleshooting_log.md))
 - [x] held-out 평가 (`eval/summarize.py`)
+- [x] 조문 참조 그래프 (`hr/graph.py`, 간선 840개, 무작위 30개 대조 30/30): dev 검색 recall@5 19→22/24, 한 번 검색 RAG 23→26/32. Agent는 원래 참조를 도구로 따라가서 그대로(29~30/32) → Agent에는 안 씀 ([기록 7번](docs/troubleshooting_log.md))
 - [x] 웹 서비스 (`web/`, FastAPI + 진행 과정 스트리밍 UI)
 - [x] 배포: https://hr.hyungjinkim.dev (1GB VM, systemd, 메모리 상한 350MB, Cloudflare Tunnel)

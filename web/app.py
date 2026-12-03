@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 app = FastAPI(title="HR 문서 Agent")
 ARTICLES = {c["id"]: c for c in corpus.load()}
-retriever = Retriever("hybrid")
+retriever = Retriever("hybrid")  # 그래프 확장은 Agent에서 이득이 없어 쓰지 않음 (기록 7번)
 if not os.path.exists(hrdb.DB_PATH):
     hrdb.reset()
 

@@ -7,14 +7,18 @@
 
 from langchain_core.tools import tool
 
-from hr import corpus, grade, hrdb
+from hr import corpus, grade, graph, hrdb
 from hr.retrieval import Retriever
 
 _ARTICLES = {c["id"]: c for c in corpus.load()}
+_REFS, _ = graph.build()
+SHOW_REFS = False  # 조문 아래에 참조 조문 목록 붙이기. dev에서 정답률은 같고 비용만 +32%라 끔 (기록 7번)
 
 
 def fmt(c):
-    return f"[{c['id']}] {c['title']} (시행 {c['effective']})\n{c['text']}"
+    refs = _REFS.get(c["id"]) if SHOW_REFS else None
+    tail = f"\n→ 이 조문이 참조하는 조문: {', '.join(refs[:10])}" if refs else ""  # 여러 단계 참조를 get_article로 따라가게
+    return f"[{c['id']}] {c['title']} (시행 {c['effective']})\n{c['text']}{tail}"
 
 
 def make_tools(retriever: Retriever, con, user_id=None):

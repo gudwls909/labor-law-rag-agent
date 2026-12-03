@@ -80,13 +80,32 @@ class Embedding:
 
 
 class Retriever:
-    def __init__(self, mode, chunks=None, client=None):
+    def __init__(self, mode, chunks=None, client=None, expand=None):
+        """expand: None | "out" (검색된 조문이 참조하는 조문을 바로 뒤에 넣기) | "both" (그 조문을 참조하는 조문도)"""
         self.chunks = chunks or corpus.load()
-        self.mode = mode
+        self.mode, self.expand = mode, expand
         self.bm25 = BM25(self.chunks) if mode in ("bm25", "hybrid") else None
         self.emb = Embedding(self.chunks, client) if mode in ("embed", "hybrid") else None
+        if expand:
+            from hr import graph
+            self.by_id = {c["id"]: c for c in self.chunks}
+            self.out, self.inn = graph.build(self.chunks)
 
     def search(self, query, k=5):
+        ranked = self._rank(query)
+        if not self.expand:
+            return ranked[:k]
+        got, seen = [], set()
+        for c in ranked:  # 순위대로 넣고, 넣을 때마다 이웃 조문을 바로 뒤에 (결과 개수 k는 그대로)
+            for cid in [c["id"]] + self.out.get(c["id"], []) + (self.inn.get(c["id"], []) if self.expand == "both" else []):
+                if cid not in seen:
+                    seen.add(cid)
+                    got.append(self.by_id[cid])
+                if len(got) == k:
+                    return got
+        return got
+
+    def _rank(self, query):
         if self.mode == "bm25":
             s = self.bm25.scores(query)
         elif self.mode == "embed":
@@ -97,4 +116,4 @@ class Retriever:
                 ranks = np.empty(len(part))
                 ranks[np.argsort(-part)] = np.arange(len(part))
                 s += 1.0 / (60 + ranks)
-        return [self.chunks[i] for i in np.argsort(-s)[:k]]
+        return [self.chunks[i] for i in np.argsort(-s)]
