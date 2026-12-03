@@ -183,7 +183,7 @@ function render(box, answer, ev, question) {
     box.append(cites);
   }
   box.append(el("div", "meta", `${ev.latency_s}초 · $${ev.cost_usd}`));
-  box.append(feedbackForm(question, ev.answer));
+  box.append(feedbackForm(question, ev.answer, ev.citations.map(c => c.id).filter(Boolean)));
 }
 
 const FB_TEXT = {
@@ -192,7 +192,7 @@ const FB_TEXT = {
   no_rule: "규칙이 담긴 피드백이 아니어서 지식 후보로 만들지 않았습니다.",
 };
 
-function feedbackForm(question, answer) {
+function feedbackForm(question, answer, citations) {
   const wrap = el("details", "fb"), sum = el("summary", null, "답이 틀렸거나 빠진 정보가 있나요? (피드백)");
   const ta = el("textarea"), send = el("button", null, "보내기"), out = el("div");
   ta.maxLength = 500;
@@ -203,7 +203,7 @@ function feedbackForm(question, answer) {
     send.disabled = true; out.replaceChildren(el("div", "meta", "확인 중…"));
     try {
       const res = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: $("emp").value, question, answer: answer || "", comment }) });
+        body: JSON.stringify({ user_id: $("emp").value, question, answer: answer || "", comment, citations }) });
       const r = await res.json();
       if (!res.ok) { out.replaceChildren(el("div", "fb-result blocked", r.detail || "오류")); send.disabled = false; return; }
       const box = el("div", "fb-result " + r.gate, FB_TEXT[r.gate]);

@@ -165,6 +165,7 @@ class Feedback(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     answer: str = Field(max_length=4000)
     comment: str = Field(min_length=1, max_length=500)
+    citations: list[str] = Field(default=[], max_length=20)  # 답이 인용한 조문 id (판정에 직접 넣는다)
 
 
 STATUS = {"no_rule": "규칙 아님", "blocked": "차단", "pending": "대기"}
@@ -181,7 +182,7 @@ def post_feedback(body: Feedback, request: Request):
     if reason:
         raise HTTPException(429, reason)
     from openai import OpenAI
-    r = feedback.review(body.question, body.answer, body.comment, gate_retriever, OpenAI())
+    r = feedback.review(body.question, body.answer, body.comment, gate_retriever, OpenAI(), cited=body.citations)
     _spend(r["cost_usd"])
     cur = con.execute("INSERT INTO feedback (created_at, emp_id, question, answer, comment, gate, topic, statement, verdict, "
                       "article_id, quote, reason, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",

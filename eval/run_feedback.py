@@ -40,6 +40,14 @@ if __name__ == "__main__":
     for it, r in zip(items, revs):
         if it["gate"] != r["gate"]:
             print(f"   틀림 {it['id']} 정답 {it['gate']} / 판정 {r['gate']} ({r['verdict']} {r['article_id']}) {r['statement']} — {r['reason'][:120]}")
+    # 판정 검색 재현율: 막아야 할 피드백의 근거 조문(정답 why에 적힌 조문)이 판정 LLM에 들어갔나
+    from hr import grade
+    hit = []
+    for it, r in zip(items, revs):
+        if it["gate"] == "blocked":
+            want = {grade.cite_to_id(p) for p in it["why"].replace("·", "/").split("/")} - {None}
+            hit.append((it["id"], bool(want & set(r.get("doc_ids", [])))))
+    print(f"   판정 검색 재현율 (막을 것의 근거 조문) {sum(h for _, h in hit)}/{len(hit)}, 못 찾음 {[i for i, h in hit if not h]}")
     out = {"reviews": [{"id": it["id"], **r} for it, r in zip(items, revs)]}
     if a.probes:
         mem = {"none": [],

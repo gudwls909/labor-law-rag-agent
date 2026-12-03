@@ -59,7 +59,7 @@ def fb_client(client, monkeypatch):
     """피드백 판정은 가짜로. 만든 피드백 행은 끝나고 지운다 (data/hr.db는 로컬 데모 DB)"""
     gates = iter(["pending", "blocked"])
 
-    def fake_review(question, answer, comment, retriever, client):
+    def fake_review(question, answer, comment, retriever, client, cited=()):
         return {"gate": next(gates), "topic": "주차", "statement": comment, "verdict": "", "article_id": "", "quote": "",
                 "reason": "", "cost_usd": 0.001}
     monkeypatch.setattr(web.feedback, "review", fake_review)
