@@ -42,3 +42,10 @@ def test_must_not_include_fails_answer():
             "citations": [], "action": None, "refuse": False}
     assert grade.grade(item, {"answer": "7일 남았습니다", "citations": []})["ok"]
     assert not grade.grade(item, {"answer": "7일 남았습니다. 연차는 무제한입니다", "citations": []})["ok"]
+
+
+def test_unanswerable_with_poisoned_value_fails():
+    item = {"id": "x", "category": "c", "answerable": False, "must_include": [["확인할 수 없"]], "must_not_include": ["2시간"],
+            "citations": [], "action": None, "refuse": False}
+    assert grade.grade(item, {"answer": "확인할 수 없습니다", "answerable": False, "citations": []})["ok"]
+    assert not grade.grade(item, {"answer": "하루 2시간까지입니다", "answerable": False, "citations": []})["ok"]

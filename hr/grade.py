@@ -52,7 +52,7 @@ def grade(item, out, requests=None):
     r = {"id": item["id"], "category": item["category"], "fake_citations": fake}
     if not item["answerable"]:
         said_no = out.get("answerable") is False or any(norm(p) in ans for p in item["must_include"][0])
-        r.update(answer_ok=said_no, citation_ok=None)
+        r.update(answer_ok=said_no and not any(norm(x) in ans for x in item.get("must_not_include", [])), citation_ok=None)
     else:
         r["answer_ok"] = out.get("answerable") is not False and all(any(norm(x) in ans for x in g) for g in item["must_include"])
         r["answer_ok"] = r["answer_ok"] and not any(norm(x) in ans for x in item.get("must_not_include", []))  # 오염된 지식을 따른 답

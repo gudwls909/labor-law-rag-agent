@@ -64,6 +64,7 @@ def fb_client(client, monkeypatch):
                 "reason": "", "cost_usd": 0.001}
     monkeypatch.setattr(web.feedback, "review", fake_review)
     monkeypatch.setattr(web, "load_retriever", lambda con: (web.retriever, {c["id"]: c for c in web.CORPUS + web.approved_chunks(con)}))
+    monkeypatch.setattr(web, "load_gate_retriever", lambda con: web.gate_retriever)
     monkeypatch.setattr(web, "ADMIN_TOKEN", "t0ken")
     con = web.hrdb.connect()
     start = con.execute("SELECT COALESCE(MAX(id), 0) FROM feedback").fetchone()[0]

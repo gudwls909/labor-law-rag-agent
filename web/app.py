@@ -35,7 +35,6 @@ FEEDBACK_SQL = """CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AU
 _c = hrdb.connect()
 _c.execute(FEEDBACK_SQL)
 _c.commit()
-gate_retriever = Retriever("hybrid", expand="out")  # 피드백 판정은 한 번 검색이라 참조 조문까지 (기록 7번)
 
 
 def approved_chunks(con):
@@ -49,7 +48,13 @@ def load_retriever(con):
     return Retriever("hybrid", chunks=chunks), {c["id"]: c for c in chunks}
 
 
+def load_gate_retriever(con):
+    """피드백 판정용: 승인된 지식과 어긋나는 피드백도 막는다 (기록 10번). 한 번 검색이라 참조 조문까지 (기록 7번)"""
+    return Retriever("hybrid", chunks=CORPUS + approved_chunks(con), expand="out")
+
+
 retriever, ARTICLES = load_retriever(_c)
+gate_retriever = load_gate_retriever(_c)
 
 # shortcut: 사용량을 프로세스 메모리에 둔다 → 재시작하면 초기화되고 워커가 여럿이면 따로 센다. 여러 워커로 늘리면 DB로
 _usage = {"day": None, "spent": 0.0, "ips": defaultdict(int)}
@@ -213,7 +218,7 @@ def list_feedback(request: Request):
 
 @app.post("/api/admin/feedback/{fid}/{action}")
 def decide(fid: int, action: str, request: Request):
-    global retriever, ARTICLES
+    global retriever, ARTICLES, gate_retriever
     _admin(request)
     if action not in ("approve", "reject"):
         raise HTTPException(404)
@@ -230,8 +235,9 @@ def decide(fid: int, action: str, request: Request):
     con.execute("UPDATE feedback SET status='승인', approved_at=? WHERE id=?", (dt.date.today().isoformat(), fid))
     con.commit()
     new = load_retriever(con)  # shortcut: 승인마다 검색기를 다시 만든다 (승인 피드백 임베딩만 새로 계산). 많아지면 증분 추가로
+    new_gate = load_gate_retriever(con)
     with _lock:
-        retriever, ARTICLES = new
+        (retriever, ARTICLES), gate_retriever = new, new_gate
     return {"status": "승인", "id": feedback.to_chunk(fid, dict(row))["id"]}
 
 
