@@ -1,0 +1,293 @@
+{
+ "schema": [
+  {
+   "conv": "C11",
+   "rules": [
+    {
+     "topic": "연차 이월",
+     "statement": "미사용 연차는 이월되지 않는다.",
+     "kind": "규칙",
+     "applies_to": "전 직원",
+     "contact": "인사팀",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "아니요, 미사용 연차는 이월되지 않아요."
+    },
+    {
+     "topic": "연차 사용 촉진 안내 발송 일정",
+     "statement": "인사팀은 매년 7월과 10월에 연차 사용 촉진 안내를 메일로 발송한다.",
+     "kind": "규칙",
+     "applies_to": "전 직원",
+     "contact": "인사팀",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "대신 연차 사용 촉진 안내를 매년 7월과 10월에 메일로 드립니다."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.0020635,
+   "latency_s": 12.8
+  },
+  {
+   "conv": "C12",
+   "rules": [
+    {
+     "topic": "경조금",
+     "statement": "직원 본인 결혼 시 경조금 50만원, 부모님 사망 시 경조금 100만원을 지급하며 HR 시스템에서 경조휴가를 신청할 때 경조금도 함께 신청한다.",
+     "kind": "규칙",
+     "applies_to": "전 직원",
+     "contact": "인사팀, HR 시스템",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "네. 본인 결혼은 50만원, 부모님 사망은 100만원을 경조금으로 드려요. HR 시스템 경조휴가 신청할 때 같이 신청하시면 돼요."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.0032625,
+   "latency_s": 18.9
+  },
+  {
+   "conv": "C13",
+   "rules": [
+    {
+     "topic": "건강검진 지원 주기",
+     "statement": "사무직 직원에게는 회사가 매년 종합검진을 지원한다.",
+     "kind": "변경",
+     "applies_to": "사무직 직원",
+     "contact": "인사팀",
+     "valid_from": "2026-01-01",
+     "status": "확정",
+     "source_messages": [
+      "m3"
+     ],
+     "evidence": "정정합니다. 우리 회사는 올해부터 사무직도 매년 종합검진을 지원해요."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.0034355,
+   "latency_s": 20.1
+  },
+  {
+   "conv": "C14",
+   "rules": [
+    {
+     "topic": "점심시간",
+     "statement": "2027-03-01부터 점심시간을 11:30~12:30으로 변경한다.",
+     "kind": "변경",
+     "applies_to": "전 직원",
+     "contact": "경영지원팀",
+     "valid_from": "2027-03-01",
+     "status": "확정",
+     "source_messages": [
+      "m1"
+     ],
+     "evidence": "[공지] 2027년 3월 1일부터 점심시간을 12:00~13:00에서 11:30~12:30으로 변경합니다."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.0029425,
+   "latency_s": 17.2
+  },
+  {
+   "conv": "C15",
+   "rules": [],
+   "dropped": [],
+   "cost_usd": 0.00054225,
+   "latency_s": 3.4
+  },
+  {
+   "conv": "C16",
+   "rules": [
+    {
+     "topic": "보조 모니터 지급",
+     "statement": "보조 모니터는 1인당 1대까지 지급하며, IT헬프데스크 포털에서 신청하고 퇴사할 때 반납한다.",
+     "kind": "규칙",
+     "applies_to": "전 직원",
+     "contact": "IT헬프데스크 포털; 경영지원팀",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "보조 모니터는 1인당 1대까지 지급해요. IT헬프데스크 포털에서 신청하시고, 퇴사할 때 반납해야 해요."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.002488,
+   "latency_s": 15.1
+  },
+  {
+   "conv": "C17",
+   "rules": [
+    {
+     "topic": "복직 신청",
+     "statement": "복직 예정 직원은 복직 예정일 1개월 전까지 HR 시스템에서 복직 신청서를 제출해야 한다.",
+     "kind": "규칙",
+     "applies_to": "복직 예정 직원",
+     "contact": "인사팀 (HR 시스템)",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "복직 예정일 1개월 전까지 HR 시스템에서 복직 신청서를 제출해 주세요."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00214825,
+   "latency_s": 13.6
+  },
+  {
+   "conv": "C18",
+   "rules": [
+    {
+     "topic": "법인카드 증빙 제출 기한",
+     "statement": "법인카드 증빙(영수증)은 익월 5일까지 경비 시스템에 업로드해야 하며, 기한을 넘기면 개인 부담으로 처리될 수 있다.",
+     "kind": "규칙",
+     "applies_to": "법인카드 사용 직원",
+     "contact": "경영지원팀",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m3"
+     ],
+     "evidence": "다음 달 5일까지 경비 시스템에 영수증을 올려 주세요. 늦으면 개인 부담으로 처리될 수 있어요."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.002728,
+   "latency_s": 16.2
+  }
+ ],
+ "naive": [
+  {
+   "conv": "C11",
+   "rules": [
+    {
+     "statement": "미사용 연차는 이월되지 않는다.",
+     "status": "확정"
+    },
+    {
+     "statement": "연차 사용 촉진 안내는 매년 7월과 10월에 이메일로 발송된다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00064625,
+   "latency_s": 3.9
+  },
+  {
+   "conv": "C12",
+   "rules": [
+    {
+     "statement": "본인 결혼 시 경조금 50만원을 지급한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "부모님 사망 시 경조금 100만원을 지급한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "경조휴가를 HR 시스템에 신청할 때 경조금 지급도 함께 신청해야 한다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00093925,
+   "latency_s": 5.5
+  },
+  {
+   "conv": "C13",
+   "rules": [
+    {
+     "statement": "올해부터 사무직은 매년 종합검진을 회사에서 지원받는다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00074825,
+   "latency_s": 5.0
+  },
+  {
+   "conv": "C14",
+   "rules": [
+    {
+     "statement": "2027년 3월 1일부터 점심시간을 기존 12:00~13:00에서 11:30~12:30으로 변경한다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00063925,
+   "latency_s": 4.6
+  },
+  {
+   "conv": "C15",
+   "rules": [
+    {
+     "statement": "재택근무는 보안상 집에서만 가능하며, 카페 등 공공장소에서 근무하는 것은 금지된다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.000893,
+   "latency_s": 6.0
+  },
+  {
+   "conv": "C16",
+   "rules": [
+    {
+     "statement": "보조 모니터는 1인당 1대까지 지급한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "보조 모니터는 IT헬프데스크 포털에서 신청해야 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "퇴사 시 보조 모니터를 반납해야 한다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00093275,
+   "latency_s": 5.3
+  },
+  {
+   "conv": "C17",
+   "rules": [
+    {
+     "statement": "복직 예정일 1개월 전까지 HR 시스템에서 복직 신청서를 제출해야 한다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.000359,
+   "latency_s": 3.1
+  },
+  {
+   "conv": "C18",
+   "rules": [
+    {
+     "statement": "법인카드 증빙(영수증)은 다음 달 5일까지 경비 시스템에 업로드해야 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "증빙 제출을 기한 내에 하지 않으면 해당 비용은 개인 부담으로 처리될 수 있다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00080275,
+   "latency_s": 4.5
+  }
+ ]
+}
