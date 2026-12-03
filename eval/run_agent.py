@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from hr import agent, grade, hrdb, tools  # noqa: E402
+from hr import agent, corpus, extract, grade, hrdb, tools  # noqa: E402
 from hr.retrieval import Retriever  # noqa: E402
 
 
@@ -43,13 +43,22 @@ if __name__ == "__main__":
     ap.add_argument("--retrieval", default="hybrid")
     ap.add_argument("--expand", default=None, help="out: 조문 참조 그래프로 검색 결과 확장 (v3)")
     ap.add_argument("--refs", action="store_true", help="도구 출력에 참조 조문 목록을 붙임 (v3 실험)")
+    ap.add_argument("--items", default=None, help="문항 파일 이름 (기본: --split). 예: conv_dev")
+    ap.add_argument("--knowledge", default="none", choices=["none", "raw", "extracted"],
+                    help="대화 지식: none 없음 / raw 대화 스레드 통째로 / extracted 추출한 확정 규칙")
+    ap.add_argument("--extracted", default="eval/results/extract_v2_dev.json", help="run_extract.py 결과 (schema 쪽 사용)")
     a = ap.parse_args()
     tools.SHOW_REFS = a.refs
-    items = [json.loads(l) for l in open(os.path.join(ROOT, "data", "eval", f"{a.split}.jsonl"), encoding="utf-8")]
-    retriever = Retriever(a.retrieval, expand=a.expand)
+    items = [json.loads(l) for l in open(os.path.join(ROOT, "data", "eval", f"{a.items or a.split}.jsonl"), encoding="utf-8")]
+    chunks = corpus.load()
+    if a.knowledge != "none":  # 대화는 문항과 같은 split만 (dev 문항엔 dev 대화)
+        convs = [json.loads(l) for l in open(os.path.join(ROOT, "data", "conversations", f"{a.split}.jsonl"), encoding="utf-8")]
+        chunks += extract.raw_chunks(convs) if a.knowledge == "raw" else \
+            extract.to_chunks(json.load(open(os.path.join(ROOT, a.extracted)))["schema"], convs)
+    retriever = Retriever(a.retrieval, chunks=chunks, expand=a.expand)
     with ThreadPoolExecutor(8) as ex:
         results = list(ex.map(lambda it: one(it, retriever), items))
-    path = os.path.join(ROOT, "eval", "results", f"agent_{a.tag}_{a.split}.json")
+    path = os.path.join(ROOT, "eval", "results", f"agent_{a.tag}_{a.items or a.split}.json")
     json.dump(results, open(path, "w"), ensure_ascii=False, indent=1, default=str)
     print(f"== agent {a.tag} ({a.split})")
     summarize(results)

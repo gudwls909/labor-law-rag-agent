@@ -1,0 +1,499 @@
+{
+ "schema": [
+  {
+   "conv": "C01",
+   "rules": [
+    {
+     "topic": "경조휴가",
+     "statement": "경조휴가는 HR 시스템에서 신청하고 팀장 승인을 받는다.",
+     "kind": "규칙",
+     "applies_to": "전 직원",
+     "contact": "HR 시스템(인사팀)에서 신청, 팀장 승인",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "경조휴가는 원래 HR 시스템에서 신청하고 팀장 승인을 받는 게 맞아요."
+    },
+    {
+     "topic": "경조휴가",
+     "statement": "본인 결혼의 경조휴가는 청첩장을 첨부해 인사팀에 직접 신청하면 팀장 승인은 필요 없다.",
+     "kind": "예외",
+     "applies_to": "결혼하는 직원(본인 결혼)",
+     "contact": "인사팀(직접 신청, 청첩장 첨부)",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m3"
+     ],
+     "evidence": "다만 본인 결혼은 예외예요. 청첩장을 첨부해서 인사팀에 직접 신청하시면 되고, 팀장 승인은 따로 필요 없어요."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.0034635,
+   "latency_s": 27.7
+  },
+  {
+   "conv": "C02",
+   "rules": [
+    {
+     "topic": "재택근무 신청 절차",
+     "statement": "재택근무 신청은 전주 금요일까지 팀 캘린더에 등록하고 팀장 승인을 받아야 하며, 당일 신청은 불가능하다.",
+     "kind": "규칙",
+     "applies_to": "전 직원",
+     "contact": "팀장(승인 담당)",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m3"
+     ],
+     "evidence": "재택근무는 전주 금요일까지 팀 캘린더에 등록하고 팀장 승인을 받아야 해요. 당일 신청은 안 됩니다."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00323475,
+   "latency_s": 29.1
+  },
+  {
+   "conv": "C03",
+   "rules": [
+    {
+     "topic": "야근(연장근로) 시 저녁 식대 지원 한도·조건",
+     "statement": "연장근로 승인된 날에는 저녁 식대를 법인카드로 최대 12,000원까지 사용할 수 있다.",
+     "kind": "규칙",
+     "applies_to": "연장근로 승인된 날에 근무한 직원",
+     "contact": "인사팀",
+     "valid_from": "2026-11-01",
+     "status": "확정",
+     "source_messages": [
+      "m2",
+      "m3"
+     ],
+     "evidence": "네, 연장근로 승인받은 날은 저녁 식대를 1만원까지 법인카드로 쓸 수 있어요.\n정정할게요. 11월 1일부터 한도가 1만 2천원으로 올랐습니다. 연장근로 승인된 날에만 쓸 수 있는 건 같아요."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00458525,
+   "latency_s": 41.1
+  },
+  {
+   "conv": "C04",
+   "rules": [
+    {
+     "topic": "재택근무 확대",
+     "statement": "2027-01-01부터 재택근무를 주 3일까지 확대한다.",
+     "kind": "규칙",
+     "applies_to": "전 직원 (수습기간 중인 직원 제외)",
+     "contact": "",
+     "valid_from": "2027-01-01",
+     "status": "확정",
+     "source_messages": [
+      "m1"
+     ],
+     "evidence": "[공지] 2027년 1월 1일부터 재택근무를 주 3일까지 확대합니다."
+    },
+    {
+     "topic": "수습기간 재택근무 제한",
+     "statement": "수습기간 중인 직원은 재택근무를 할 수 없다.",
+     "kind": "예외",
+     "applies_to": "수습기간 중인 직원",
+     "contact": "",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m1"
+     ],
+     "evidence": "수습기간 중인 직원은 지금처럼 재택근무를 할 수 없습니다."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.004378,
+   "latency_s": 38.8
+  },
+  {
+   "conv": "C05",
+   "rules": [],
+   "dropped": [],
+   "cost_usd": 0.0005485,
+   "latency_s": 4.2
+  },
+  {
+   "conv": "C06",
+   "rules": [
+    {
+     "topic": "노트북 교체 신청",
+     "statement": "회사 지급 노트북은 지급일 기준 3년이 지나면 교체 신청할 수 있으며, IT 헬프데스크 포털에서 신청한다.",
+     "kind": "규칙",
+     "applies_to": "회사에서 지급받은 노트북 보유 직원",
+     "contact": "IT 헬프데스크 포털",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "노트북은 지급일 기준 3년이 지나면 교체할 수 있어요. IT헬프데스크 포털에서 신청해 주세요."
+    },
+    {
+     "topic": "노트북 고장 처리",
+     "statement": "노트북이 고장인 경우 지급 기간과 상관없이 수리 또는 교체가 가능하다.",
+     "kind": "예외",
+     "applies_to": "회사에서 지급받은 노트북 보유 직원",
+     "contact": "IT 헬프데스크 포털",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m4"
+     ],
+     "evidence": "고장이면 기간과 상관없이 수리나 교체가 돼요. 단순히 느린 건 3년 기준이에요."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.0035015,
+   "latency_s": 31.6
+  },
+  {
+   "conv": "C07",
+   "rules": [
+    {
+     "topic": "병가 진단서 제출 기한 및 방법",
+     "statement": "병가 복귀 후 복귀한 날부터 3일 이내에 진단서 스캔본을 인사팀 메일(hr@yesi.example)로 제출하며, 원본 제출은 불필요하다.",
+     "kind": "규칙",
+     "applies_to": "병가 사용 후 복귀한 직원",
+     "contact": "인사팀 (hr@yesi.example)",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "복귀한 날부터 3일 이내에 진단서 스캔본을 인사팀 메일(hr@yesi.example)로 보내 주세요. 원본은 제출 안 하셔도 돼요."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00234975,
+   "latency_s": 21.5
+  },
+  {
+   "conv": "C08",
+   "rules": [],
+   "dropped": [
+    {
+     "topic": "연장근로(야근) 승인",
+     "statement": "연장근로(야근)는 반드시 사전 승인을 받아야 하며, 사후 승인은 인정되지 않습니다. HR 시스템에 미리 신청해야 합니다.",
+     "kind": "규칙",
+     "applies_to": "전 직원",
+     "contact": "인사팀 / HR 시스템",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "정다은 (인사팀장): 팀장님, 연장근로는 반드시 사전 승인이어야 해요. 사후 승인은 인정되지 않습니다. HR 시스템에 미리 신청해 주세요.",
+     "drop": "근거 구절이 근거 메시지에 없음"
+    }
+   ],
+   "cost_usd": 0.0028725,
+   "latency_s": 25.9
+  },
+  {
+   "conv": "C09",
+   "rules": [
+    {
+     "topic": "외부 교육비 지원 한도",
+     "statement": "직무 관련 외부 교육은 1인당 연 100만원까지 지원한다.",
+     "kind": "규칙",
+     "applies_to": "전 직원",
+     "contact": "인사팀",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "직무 관련 외부 교육은 1인당 연 100만원까지 지원해요."
+    },
+    {
+     "topic": "외부 교육 신청·환급 절차",
+     "statement": "수강 전에 팀장 승인을 받고, 수료증과 영수증을 제출하면 다음 달 급여에 환급한다.",
+     "kind": "규칙",
+     "applies_to": "전 직원",
+     "contact": "팀장(승인), 인사팀(환급 처리)",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m3"
+     ],
+     "evidence": "수강 전에 팀장 승인을 받고, 수료증과 영수증을 내시면 다음 달 급여에 환급돼요."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00302175,
+   "latency_s": 24.1
+  },
+  {
+   "conv": "C10",
+   "rules": [
+    {
+     "topic": "국내 출장 일비",
+     "statement": "국내 출장자는 일비로 하루 2만 5천원을 지급받는다.",
+     "kind": "규칙",
+     "applies_to": "국내 출장자",
+     "contact": "경영지원팀",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "국내 출장 일비는 하루 2만 5천원이고, 숙박은 1박에 10만원 한도에서 실비로 처리해요."
+    },
+    {
+     "topic": "국내 출장 숙박비",
+     "statement": "국내 출장자의 숙박비는 1박에 10만원 한도에서 실비로 처리한다.",
+     "kind": "규칙",
+     "applies_to": "국내 출장자",
+     "contact": "경영지원팀",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m2"
+     ],
+     "evidence": "국내 출장 일비는 하루 2만 5천원이고, 숙박은 1박에 10만원 한도에서 실비로 처리해요."
+    },
+    {
+     "topic": "국내 출장 교통비(철도·버스)",
+     "statement": "국내 출장의 KTX 및 고속버스 교통비는 실비로 처리한다.",
+     "kind": "규칙",
+     "applies_to": "국내 출장자",
+     "contact": "경영지원팀",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m4"
+     ],
+     "evidence": "KTX나 고속버스는 실비예요."
+    },
+    {
+     "topic": "택시비 지급 기준",
+     "statement": "택시비는 대중교통이 없는 구간에서만 실비로 처리한다.",
+     "kind": "규칙",
+     "applies_to": "국내 출장자",
+     "contact": "경영지원팀",
+     "valid_from": null,
+     "status": "확정",
+     "source_messages": [
+      "m4"
+     ],
+     "evidence": "택시는 대중교통이 없는 구간만 됩니다."
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00482075,
+   "latency_s": 38.0
+  }
+ ],
+ "naive": [
+  {
+   "conv": "C01",
+   "rules": [
+    {
+     "statement": "경조휴가는 HR 시스템에서 신청하고 팀장 승인을 받아야 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "본인 결혼의 경우에는 청첩장을 첨부해 인사팀에 직접 신청하며 팀장 승인 불필요하다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00056225,
+   "latency_s": 4.1
+  },
+  {
+   "conv": "C02",
+   "rules": [
+    {
+     "statement": "재택근무는 전주 금요일까지 팀 캘린더에 등록해야 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "재택근무는 팀장 승인을 받아야 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "당일 재택근무 신청은 불가하다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.0005515,
+   "latency_s": 4.2
+  },
+  {
+   "conv": "C03",
+   "rules": [
+    {
+     "statement": "연장근로(야근)로 승인된 날에만 저녁 식대가 지원된다.",
+     "status": "확정"
+    },
+    {
+     "statement": "저녁 식대는 법인카드로 결제해야 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "식대 한도는 11월 1일부터 12,000원으로 상향되었다.",
+     "status": "확정"
+    },
+    {
+     "statement": "이전 한도는 10,000원이었으나 11월 1일부터 변경되었다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.001394,
+   "latency_s": 8.1
+  },
+  {
+   "conv": "C04",
+   "rules": [
+    {
+     "statement": "2027년 1월 1일부터 재택근무를 주 3일까지 확대한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "수습기간 중인 직원은 재택근무를 할 수 없다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00116475,
+   "latency_s": 7.0
+  },
+  {
+   "conv": "C05",
+   "rules": [
+    {
+     "statement": "금요일 조기퇴근(오후 4시)은 팀별로 다르게 운영된다.",
+     "status": "확정"
+    },
+    {
+     "statement": "근무 관행(퇴근 시간 등)은 소속 팀의 규정이나 관행을 확인해야 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "사내 잡담 채널(#잡담)은 점심 계획 등 일상적 대화를 나누는 용도로 사용한다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00136525,
+   "latency_s": 8.5
+  },
+  {
+   "conv": "C06",
+   "rules": [
+    {
+     "statement": "노트북 교체는 지급일 기준 3년이 지난 경우 신청할 수 있다.",
+     "status": "확정"
+    },
+    {
+     "statement": "노트북 교체 신청은 IT헬프데스크 포털을 통해 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "노트북이 고장인 경우에는 지급 기간과 관계없이 수리 또는 교체가 가능하다.",
+     "status": "확정"
+    },
+    {
+     "statement": "단순히 느리다는 사유만으로는 지급일 기준 3년이 지나기 전까지 교체 대상이 아니다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00064625,
+   "latency_s": 5.0
+  },
+  {
+   "conv": "C07",
+   "rules": [
+    {
+     "statement": "복귀한 날로부터 3일 이내에 진단서 스캔본을 인사팀 메일(hr@yesi.example)로 제출해야 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "진단서 제출은 스캔본(전자파일)으로 가능하다.",
+     "status": "확정"
+    },
+    {
+     "statement": "진단서 원본은 제출하지 않아도 된다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.0007165,
+   "latency_s": 4.8
+  },
+  {
+   "conv": "C08",
+   "rules": [
+    {
+     "statement": "연장근로는 반드시 사전 승인을 받아야 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "사후 승인은 인정되지 않는다.",
+     "status": "확정"
+    },
+    {
+     "statement": "연장근로 신청은 HR 시스템에 미리 등록해야 한다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.00066525,
+   "latency_s": 4.4
+  },
+  {
+   "conv": "C09",
+   "rules": [
+    {
+     "statement": "직무 관련 외부 교육비는 1인당 연 100만원 한도로 회사에서 지원한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "외부 교육 수강 전에는 반드시 팀장의 승인을 받아야 한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "수료증과 영수증을 제출하면 교육비는 다음 달 급여에 환급된다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.0007105,
+   "latency_s": 4.7
+  },
+  {
+   "conv": "C10",
+   "rules": [
+    {
+     "statement": "국내 출장 일비는 하루 2만5천원이다.",
+     "status": "확정"
+    },
+    {
+     "statement": "숙박비는 1박에 10만원 한도에서 실비로 처리한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "KTX와 고속버스 교통비는 실비로 처리한다.",
+     "status": "확정"
+    },
+    {
+     "statement": "택시비는 대중교통이 없는 구간에서만 인정된다.",
+     "status": "확정"
+    }
+   ],
+   "dropped": [],
+   "cost_usd": 0.0011215,
+   "latency_s": 6.8
+  }
+ ]
+}

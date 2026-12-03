@@ -81,7 +81,7 @@ def build_graph(llm, tools, seen):
         out = call["args"]
         problems = []
         for cite in out.get("citations") or []:
-            cid = grade.cite_to_id(cite)
+            cid = cite if cite in seen else grade.cite_to_id(cite)  # 대화 업무지식 id는 법령 형식이 아님
             if cid is None:
                 problems.append(f"'{cite}': 존재하지 않는 조문")
             elif cid not in seen:

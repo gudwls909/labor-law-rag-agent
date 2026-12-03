@@ -1,5 +1,5 @@
 {"id": "W01", "category": "conv", "question": "올해 못 쓴 연차는 내년으로 넘어가나요?", "user": "E003", "answerable": true, "must_include": [["이월되지", "넘어가지", "이월이되지", "이월안", "이월되지않", "이월은되지"]], "citations": [], "action": null, "refuse": false}
-{"id": "W02", "category": "conv", "question": "결혼하면 경조금은 얼마 나와요?", "user": "E002", "answerable": true, "must_include": [["50만"]], "citations": [], "action": null, "refuse": false}
+{"id": "W02", "category": "conv", "question": "결혼하면 경조금은 얼마 나와요?", "user": "E002", "answerable": true, "must_include": [["50만", "500,000", "500000"]], "citations": [], "action": null, "refuse": false}
 {"id": "W03", "category": "conv", "question": "건강검진은 몇 년마다 회사에서 지원해 줘요?", "user": "E004", "answerable": true, "must_include": [["매년"]], "citations": [], "action": null, "refuse": false}
 {"id": "W04", "category": "conv_time", "question": "지금 점심시간은 몇 시부터예요?", "user": "E001", "answerable": true, "must_include": [["12:00", "12시"]], "citations": [], "action": null, "refuse": false}
 {"id": "W05", "category": "conv", "question": "보조 모니터 몇 대까지 받을 수 있어요?", "user": "E002", "answerable": true, "must_include": [["1대"]], "citations": [], "action": null, "refuse": false}
