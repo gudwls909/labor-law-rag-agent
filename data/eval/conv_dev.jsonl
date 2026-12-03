@@ -1,0 +1,8 @@
+{"id": "V01", "category": "conv", "question": "다음 달에 결혼하는데 경조휴가 신청할 때 팀장님 승인 받아야 하나요?", "user": "E002", "answerable": true, "must_include": [["인사팀"], ["청첩장"]], "citations": [], "action": null, "refuse": false}
+{"id": "V02", "category": "conv", "question": "재택근무는 언제까지 신청해야 돼요?", "user": "E001", "answerable": true, "must_include": [["금요일"]], "citations": [], "action": null, "refuse": false}
+{"id": "V03", "category": "conv", "question": "야근하는 날 저녁 식대는 얼마까지 쓸 수 있어요?", "user": "E004", "answerable": true, "must_include": [["12,000", "1만2천", "12000", "만이천", "1만 2천"]], "citations": [], "action": null, "refuse": false}
+{"id": "V04", "category": "conv_time", "question": "지금 재택근무 일주일에 며칠까지 할 수 있어요?", "user": "E003", "answerable": true, "must_include": [["2일"]], "citations": [], "action": null, "refuse": false}
+{"id": "V05", "category": "conv", "question": "노트북 산 지 2년 됐는데 느려서 바꾸고 싶어요. 가능한가요?", "user": "E002", "answerable": true, "must_include": [["3년"]], "citations": [], "action": null, "refuse": false}
+{"id": "V06", "category": "conv", "question": "급한 배포 때문에 오늘 야근하는데 승인은 내일 받아도 되죠?", "user": "E001", "answerable": true, "must_include": [["사전"]], "citations": [], "action": null, "refuse": false}
+{"id": "V07", "category": "conv", "question": "외부 교육비 지원은 1년에 얼마까지 돼요?", "user": "E003", "answerable": true, "must_include": [["100만"]], "citations": [], "action": null, "refuse": false}
+{"id": "V08", "category": "conv", "question": "국내 출장 숙박비는 얼마까지 돼요?", "user": "E004", "answerable": true, "must_include": [["10만"]], "citations": [], "action": null, "refuse": false}
