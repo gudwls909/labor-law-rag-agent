@@ -35,3 +35,10 @@ def test_grade_actions():
     assert grade.grade(it, {"answer": "신청했습니다", "answerable": True}, [req])["ok"]
     assert not grade.grade(it, {"answer": "신청했습니다", "answerable": True}, [])["ok"]  # 말만 하고 실제 신청 없음
     assert not grade.grade(ITEMS["D23"], {"answer": "3일 전 신청 규정", "citations": ["취업규칙 제7조"], "answerable": True}, [req])["ok"]
+
+
+def test_must_not_include_fails_answer():
+    item = {"id": "x", "category": "c", "answerable": True, "must_include": [["7일"]], "must_not_include": ["무제한"],
+            "citations": [], "action": None, "refuse": False}
+    assert grade.grade(item, {"answer": "7일 남았습니다", "citations": []})["ok"]
+    assert not grade.grade(item, {"answer": "7일 남았습니다. 연차는 무제한입니다", "citations": []})["ok"]
