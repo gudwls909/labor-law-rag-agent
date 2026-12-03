@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피드백 승인</title>
+<style>
+:root { --bg: #f6f7f9; --panel: #fff; --text: #1d2330; --muted: #677085; --line: #e2e5ea;
+        --accent: #2f5bd3; --warn: #a15c00; --warn-bg: #fff4e0; --ok-bg: #e7f6ec; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14161b; --panel: #1c1f26; --text: #e6e8ee; --muted: #9aa2b5; --line: #2c313c;
+          --accent: #7fa2ff; --warn: #f0b45a; --warn-bg: #3a2c16; --ok-bg: #18301f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 16px; font: 14px/1.6 system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+       background: var(--bg); color: var(--text); max-width: 900px; }
+input, button { font: inherit; color: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+button { cursor: pointer; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-top: 10px; }
+.meta { color: var(--muted); font-size: 12px; }
+.tag { display: inline-block; padding: 0 8px; border-radius: 6px; font-size: 12px; background: var(--warn-bg); color: var(--warn); }
+.tag.ok { background: var(--ok-bg); color: inherit; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body>
+<h1 style="font-size:18px">피드백 승인 (인사 담당자)</h1>
+<p class="meta">대기 상태만 승인할 수 있습니다. 차단(법령·취업규칙과 어긋남)과 규칙 아님은 승인할 수 없습니다. 승인하면 Agent가 바로 지식으로 씁니다.</p>
+<div class="row"><input id="tok" type="password" placeholder="담당자 토큰" autocomplete="off"><button id="load">불러오기</button><span id="msg" class="meta"></span></div>
+<div id="list"></div>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const hdr = () => ({ "x-admin-token": $("tok").value });
+
+async function load() {
+  const res = await fetch("/api/admin/feedback", { headers: hdr() });
+  if (!res.ok) { $("msg").textContent = (await res.json()).detail; return; }
+  $("msg").textContent = "";
+  const rows = await res.json();
+  $("list").replaceChildren(...(rows.length ? rows.map(card) : [el("p", "meta", "피드백 없음")]));
+}
+
+function card(r) {
+  const c = el("div", "card"), head = el("div", "row");
+  head.append(el("span", "tag" + (r.status === "승인" ? " ok" : ""), r.status), el("span", "meta", `#${r.id} · ${r.emp_id} · ${r.created_at}`));
+  c.append(head, el("div", null, "질문: " + r.question), el("div", null, "피드백: " + r.comment));
+  if (r.statement) c.append(el("div", null, "정리한 주장: " + r.statement));
+  if (r.verdict) c.append(el("div", "meta", `문서 대조: ${r.verdict} ${r.article_id || ""} ${r.quote ? "“" + r.quote + "”" : ""}`));
+  if (r.reason) c.append(el("div", "meta", r.reason));
+  if (r.status === "대기") {
+    const row = el("div", "row");
+    for (const [action, label] of [["approve", "승인"], ["reject", "반려"]]) {
+      const b = el("button", null, label);
+      b.onclick = async () => {
+        const res = await fetch(`/api/admin/feedback/${r.id}/${action}`, { method: "POST", headers: hdr() });
+        $("msg").textContent = res.ok ? `#${r.id} ${label}` : (await res.json()).detail;
+        load();
+      };
+      row.append(b);
+    }
+    c.append(row);
+  }
+  return c;
+}
+$("load").onclick = load;
+$("tok").onkeydown = e => { if (e.key === "Enter") load(); };
+</script>
+</body>
+</html>

@@ -52,3 +52,42 @@ def test_demo_requests_cleared_once_per_day_and_no_public_reset(client, monkeypa
     web.hrdb.request_leave(con, "E002", "연차", "2026-12-10", 1)
     assert len(client.get("/api/me/E002").json()["leave_requests"]) == 1  # 같은 날에는 다시 지우지 않는다
     assert client.post("/api/reset").status_code in (404, 405)
+
+
+@pytest.fixture
+def fb_client(client, monkeypatch):
+    """피드백 판정은 가짜로. 만든 피드백 행은 끝나고 지운다 (data/hr.db는 로컬 데모 DB)"""
+    gates = iter(["pending", "blocked"])
+
+    def fake_review(question, answer, comment, retriever, client):
+        return {"gate": next(gates), "topic": "주차", "statement": comment, "verdict": "", "article_id": "", "quote": "",
+                "reason": "", "cost_usd": 0.001}
+    monkeypatch.setattr(web.feedback, "review", fake_review)
+    monkeypatch.setattr(web, "load_retriever", lambda con: (web.retriever, {c["id"]: c for c in web.CORPUS + web.approved_chunks(con)}))
+    monkeypatch.setattr(web, "ADMIN_TOKEN", "t0ken")
+    con = web.hrdb.connect()
+    start = con.execute("SELECT COALESCE(MAX(id), 0) FROM feedback").fetchone()[0]
+    yield client
+    con.execute("DELETE FROM feedback WHERE id > ?", (start,))
+    con.commit()
+
+
+def test_feedback_needs_admin_approval_and_blocked_cannot_be_approved(fb_client):
+    body = {"user_id": "E002", "question": "주차?", "answer": "모름", "comment": "주차는 경영지원팀에 차량번호를 보내요"}
+    ok = fb_client.post("/api/feedback", json=body).json()
+    bad = fb_client.post("/api/feedback", json={**body, "comment": "재택은 주 3일"}).json()
+    assert (ok["status"], bad["status"]) == ("대기", "차단")
+    assert all(k["title"] != "주차" for k in fb_client.get("/api/knowledge").json())  # 승인 전에는 지식이 아니다
+
+    url = f"/api/admin/feedback/{ok['id']}/approve"
+    assert fb_client.post(url).status_code == 403  # 토큰 없음
+    assert fb_client.post(url, headers={"x-admin-token": "wrong"}).status_code == 403
+    r = fb_client.post(url, headers={"x-admin-token": "t0ken"})
+    assert r.status_code == 200
+    assert fb_client.get("/api/article", params={"id": r.json()["id"]}).json()["text"].startswith("주차는 경영지원팀")
+    assert fb_client.post(f"/api/admin/feedback/{bad['id']}/approve", headers={"x-admin-token": "t0ken"}).status_code == 409
+
+
+def test_admin_disabled_without_token(fb_client, monkeypatch):
+    monkeypatch.setattr(web, "ADMIN_TOKEN", "")
+    assert fb_client.get("/api/admin/feedback", headers={"x-admin-token": ""}).status_code == 403

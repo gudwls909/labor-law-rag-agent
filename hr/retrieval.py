@@ -67,7 +67,7 @@ class Embedding:
     def __init__(self, chunks, client=None):
         self.chunks, self.client = chunks, client
         # 대화에서 뽑은 지식은 실행마다 내용이 달라 캐시하지 않고 매번 계산한다 (몇십 개라 싸다)
-        base = [c for c in chunks if c.get("kind") != "대화"]
+        base = [c for c in chunks if c.get("kind") not in ("대화", "피드백")]
         ids_path = EMB_CACHE + ".ids.json"
         ids = [c["id"] for c in base]
         if os.path.exists(EMB_CACHE) and json.load(open(ids_path)) == ids:  # 조문이 바뀌면 다시 계산
@@ -76,7 +76,7 @@ class Embedding:
             vecs = embed([doc_text(c) for c in base], client)
             np.save(EMB_CACHE, vecs)
             json.dump(ids, open(ids_path, "w"), ensure_ascii=False)
-        extra = [c for c in chunks if c.get("kind") == "대화"]
+        extra = [c for c in chunks if c.get("kind") in ("대화", "피드백")]
         by = dict(zip(ids, vecs)) | dict(zip([c["id"] for c in extra], embed([doc_text(c) for c in extra], client) if extra else []))
         self.vecs = np.stack([by[c["id"]] for c in chunks])
 

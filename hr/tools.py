@@ -31,8 +31,8 @@ def make_tools(retriever: Retriever, con, user_id=None):
         seen.update(c["id"] for c in docs)
         return "\n\n".join(fmt(c) for c in docs)
 
-    if any(c.get("kind") == "대화" for c in retriever.chunks):
-        search_documents.description += " 사내 메신저 대화에서 정리한 업무 지식(절차·기한·금액·담당)도 함께 검색된다."
+    if any(c.get("kind") in ("대화", "피드백") for c in retriever.chunks):
+        search_documents.description += " 사내 메신저 대화와 승인된 직원 피드백에서 정리한 업무 지식(절차·기한·금액·담당)도 함께 검색된다."
 
     @tool
     def get_article(reference: str) -> str:

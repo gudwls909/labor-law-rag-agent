@@ -15,7 +15,7 @@
 conda create -n hr-agent python=3.11 && conda activate hr-agent
 pip install openai python-dotenv numpy pytest langgraph langchain-openai fastapi uvicorn
 cp .env.example .env        # OPENAI_API_KEY
-pytest                      # 101개, API 호출 없음 (가짜 LLM)
+pytest                      # 112개, API 호출 없음 (가짜 LLM)
 python -m hr.agent "입사 1년이 안 됐는데 연차 쓸 수 있나요?" E001
 python eval/run_agent.py --split dev --tag v2
 uvicorn web.app:app --port 8000   # 웹 서비스 → http://localhost:8000
@@ -53,5 +53,6 @@ uvicorn web.app:app --port 8000   # 웹 서비스 → http://localhost:8000
 - [x] held-out 평가 (`eval/summarize.py`)
 - [x] 조문 참조 그래프 (`hr/graph.py`, 간선 840개, 무작위 30개 대조 30/30): dev 검색 recall@5 19→22/24, 한 번 검색 RAG 23→26/32. Agent는 원래 참조를 도구로 따라가서 그대로(29~30/32) → Agent에는 안 씀 ([기록 7번](docs/troubleshooting_log.md))
 - [x] 사내 대화 → 업무 규칙 추출 (`hr/extract.py`, JSON 스키마 + 근거 구절 대조 + 권한 확인): dev 정답 규칙 18/18, 함정 위반 0 (naive 1~2). held-out(사람이 검토한 정답, 1회): 정답 규칙 10/10, 함정 위반 0 (naive 1). Agent 대화 질문 held-out 2/8 → 7/8, 원문 스레드 검색과 정답은 같고(7/8) 비용 −27%. 원문은 동료 추측을 근거로 써서 틀림 ([기록 8번](docs/troubleshooting_log.md))
+- [x] 직원 피드백 → 지식 (`hr/feedback.py`, 웹 `/admin`): 주장 정리 → 법령·취업규칙 대조(근거 구절을 코드가 확인) → 인사 담당자 승인해야 지식. 어긋나는 피드백은 담당자도 승인 불가. dev 판정 10/10·10/10·8/10 (틀린 것은 모두 막을 것을 담당자에게 넘긴 쪽). held-out은 정답 검토 후 ([기록 9번](docs/troubleshooting_log.md))
 - [x] 웹 서비스 (`web/`, FastAPI + 진행 과정 스트리밍 UI)
 - [x] 배포: https://hr.hyungjinkim.dev (1GB VM, systemd, 메모리 상한 350MB, Cloudflare Tunnel)

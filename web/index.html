@@ -50,6 +50,10 @@ form { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; }
 form textarea { resize: vertical; min-height: 44px; }
 dialog { max-width: 640px; width: calc(100% - 32px); border: 1px solid var(--line); border-radius: 10px;
          background: var(--panel); color: var(--text); }
+.fb { margin-top: 8px; font-size: 13px; }
+.fb textarea { min-height: 40px; margin: 6px 0; }
+.fb-result { font-size: 13px; padding: 6px 10px; border-radius: 8px; margin-top: 6px; background: var(--accent-bg); }
+.fb-result.blocked { background: var(--warn-bg); color: var(--warn); }
 dialog pre { white-space: pre-wrap; font: inherit; max-height: 60vh; overflow: auto; }
 </style>
 </head>
@@ -154,7 +158,7 @@ async function ask(question) {
       while ((i = buf.indexOf("\n")) >= 0) {
         const ev = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
         if (ev.type === "step") steps.append(el("li", null, (STEP[ev.tool] || (() => ev.tool))(ev.args || {})));
-        else render(box, answer, ev);
+        else render(box, answer, ev, question);
       }
     }
   } catch (e) {
@@ -165,7 +169,7 @@ async function ask(question) {
   }
 }
 
-function render(box, answer, ev) {
+function render(box, answer, ev, question) {
   if (ev.error && !ev.answer) { answer.className = "a err"; answer.textContent = "오류: " + ev.error; return; }
   answer.textContent = ev.answer;
   if (ev.answerable === false) box.append(el("div", "note", "문서와 HR 정보에서 근거를 찾지 못한 질문입니다. 인사팀에 문의하세요."));
@@ -179,6 +183,42 @@ function render(box, answer, ev) {
     box.append(cites);
   }
   box.append(el("div", "meta", `${ev.latency_s}초 · $${ev.cost_usd}`));
+  box.append(feedbackForm(question, ev.answer));
+}
+
+const FB_TEXT = {
+  pending: "인사 담당자 승인 대기 중입니다. 승인되어야 Agent가 지식으로 씁니다.",
+  blocked: "법령·취업규칙과 어긋나서 지식이 될 수 없습니다.",
+  no_rule: "규칙이 담긴 피드백이 아니어서 지식 후보로 만들지 않았습니다.",
+};
+
+function feedbackForm(question, answer) {
+  const wrap = el("details", "fb"), sum = el("summary", null, "답이 틀렸거나 빠진 정보가 있나요? (피드백)");
+  const ta = el("textarea"), send = el("button", null, "보내기"), out = el("div");
+  ta.maxLength = 500;
+  ta.placeholder = "예: 주차 등록은 경영지원팀에 차량번호를 메일로 보내면 돼요.";
+  send.onclick = async () => {
+    const comment = ta.value.trim();
+    if (!comment) return;
+    send.disabled = true; out.replaceChildren(el("div", "meta", "확인 중…"));
+    try {
+      const res = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: $("emp").value, question, answer: answer || "", comment }) });
+      const r = await res.json();
+      if (!res.ok) { out.replaceChildren(el("div", "fb-result blocked", r.detail || "오류")); send.disabled = false; return; }
+      const box = el("div", "fb-result " + r.gate, FB_TEXT[r.gate]);
+      if (r.statement && r.gate !== "no_rule") box.append(el("div", null, "정리한 주장: " + r.statement));
+      if (r.gate === "blocked") {
+        box.append(el("div", null, "근거: " + r.article_id));
+        if (r.quote) box.append(el("div", null, "“" + r.quote + "”"));
+      }
+      out.replaceChildren(box);
+    } catch (e) {
+      out.replaceChildren(el("div", "fb-result blocked", "연결 오류: " + e)); send.disabled = false;
+    }
+  };
+  wrap.append(sum, ta, send, out);
+  return wrap;
 }
 
 $("form").onsubmit = e => {
