@@ -1,21 +1,33 @@
-# HR Document Agent
+# HR Context Agent
 
 한국 노동 관계 법령과 (가상) 회사 취업규칙을 근거로 인사·노무 질문에 **조문을 인용해** 답하고,
-휴가 신청 같은 업무를 HR 시스템 도구로 실행하는 Agent. 근거가 실제로 맞는지, 모르는 것을 모른다고 하는지까지 평가한다.
+휴가 신청 같은 업무를 HR 시스템 도구로 실행하는 Agent. 여기에 사내 지식을 쌓는 세 가지를 더했다:
+조문 참조 그래프, 사내 대화 → 업무 규칙 추출, **검증·승인된 피드백만 지식으로 쓰는 게이트**.
 
-> **데모: https://hr.hyungjinkim.dev** (데모 직원을 골라 질문. 답 하나에 30초 안팎)
+> **데모: https://hr.hyungjinkim.dev** (데모 직원을 골라 질문. 답 하나에 30초 안팎) · 담당자 승인 페이지 `/admin` (토큰 필요)
 >
-> 데모·평가용이며 법률 자문이 아니다.
->
-> **held-out (24문항, 3회 반복, 규칙을 먼저 커밋)**: Agent **22.3/24**, 키워드 검색 + LLM 17.0, 임베딩 16.0, 문서 없는 LLM 8.7. Agent − 키워드 문항당 차이 +0.22, 95% CI [+0.03, +0.43]. Agent는 실행·직원 질문을 전부 맞혔고, 답이 없는 질문에서 3번 중 1번꼴로 일반 정보를 덧붙여 답하려 했다 ([기록 6번](docs/troubleshooting_log.md))
+> 데모·평가용이며 법률 자문이 아니다. 법령은 실제 원문, 취업규칙·사내 대화·직원 피드백은 직접 만든 가상 데이터다.
+
+## 결과 요약
+
+평가셋은 모두 **실행 전에 커밋**했고, held-out 정답은 사람이 검토했다. 실패 원인을 본 held-out은 그 뒤 회귀 확인용으로만 쓴다. 자세한 과정과 실패는 [troubleshooting_log.md](docs/troubleshooting_log.md).
+
+| 기능 | 평가 | 결과 | 기록 |
+|---|---|---|---|
+| Agent (인용·권한을 코드로 검증) | held-out 24문항, 3회 | Agent **22.3/24** vs 한 번 검색 RAG 17.0 (문항당 +22%p, 95% CI [+3%p, +43%p]), 지어낸 인용 0 | [6번](docs/troubleshooting_log.md) |
+| 조문 참조 그래프 (간선 840개, 표본 30/30 정확) | dev 32문항, 1회 | 한 번 검색 RAG 23 → **26**/32. Agent는 그대로(30 → 29)이고 비용만 늘어 Agent에는 안 씀 | [7번](docs/troubleshooting_log.md) |
+| 사내 대화 → 업무 규칙 추출 | held-out 대화 8개 | 정답 규칙 **10/10**, 함정 추출 **0** (단순 추출 1). Agent 정답은 원문 검색과 같고(7/8) API 비용 −27% | [8번](docs/troubleshooting_log.md) |
+| 피드백 게이트 (오염 확인) | held-out 12문항, 1회 | 검증 없이 쓰면 엄격 채점 **1/12** (11개 답에 피드백 값), 게이트 승인 전 **11/12** (피드백 안 쓴 것과 같음), 담당자가 검토 없이 다 승인하면 5/12 | [10번](docs/troubleshooting_log.md) |
+
+**한계**: 가상 사내 데이터, 평가셋 8~24문항, 대부분 1회 실행. 게이트 자동 판정은 held-out 8/12이고 과잉 차단이 1건 있었다 (인용은 조문에 있지만 그 조문이 주장을 반박하지 않음). 맞는 피드백을 승인한 뒤 답이 얼마나 좋아지는지는 아직 재지 않았다.
 
 ## 실행
 
 ```bash
 conda create -n hr-agent python=3.11 && conda activate hr-agent
 pip install openai python-dotenv numpy pytest langgraph langchain-openai fastapi uvicorn
-cp .env.example .env        # OPENAI_API_KEY
-pytest                      # 112개, API 호출 없음 (가짜 LLM)
+cp .env.example .env        # OPENAI_API_KEY (ADMIN_TOKEN은 승인 페이지를 쓸 때만)
+pytest                      # 114개, API 호출 없음 (가짜 LLM)
 python -m hr.agent "입사 1년이 안 됐는데 연차 쓸 수 있나요?" E001
 python eval/run_agent.py --split dev --tag v2
 uvicorn web.app:app --port 8000   # 웹 서비스 → http://localhost:8000
@@ -26,6 +38,7 @@ uvicorn web.app:app --port 8000   # 웹 서비스 → http://localhost:8000
 - 데모 직원(E001~E007)을 골라 질문한다. Agent는 고른 직원 본인의 정보만 조회·신청할 수 있다 (사번은 코드가 고정).
 - Agent가 쓰는 도구(조문 검색, 조문 읽기, HR 조회, 휴가 신청)를 **실시간으로** 보여준다. 답 하나에 평균 약 30초 걸려서 진행 과정을 보여주는 게 필요했다.
 - 인용한 조문을 누르면 원문이 뜬다. 근거가 없으면 "인사팀에 문의" 안내가 붙는다.
+- 답 아래에서 피드백을 남기면 게이트 판정을 바로 보여 준다: 대기(담당자 승인 필요) / 차단(근거 조문과 인용) / 규칙 아님. `/admin`에서 담당자 토큰(`ADMIN_TOKEN`, 없으면 기능 꺼짐)으로 대기 건을 승인·반려하고, 승인하면 Agent가 바로 지식으로 쓴다. 승인된 지식은 `/api/knowledge`.
 - 공개 배포용 비용 상한: 하루 전체 예산 `DAILY_BUDGET_USD`(기본 $2), IP당 하루 `PER_IP_DAILY`(기본 30)개. 질문은 500자까지.
 - shortcut: HR DB는 SQLite 파일 하나를 방문자가 같이 쓴다. 데모 휴가 신청은 매일 자동으로 지운다 (누구나 누르는 초기화 버튼은 남의 내역까지 지워서 뺐다). 실제 사용자 계정이 생기면 Postgres로.
 
