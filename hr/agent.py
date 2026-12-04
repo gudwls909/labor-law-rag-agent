@@ -1,4 +1,4 @@
-"""HR 문서 Agent (LangGraph).
+"""HR Context Agent (LangGraph).
 
 agent(LLM) → 도구 → agent ... → submit_answer → check → 끝
 check: 인용한 조문이 실제로 있고, 이번 실행에서 실제로 읽은 조문인지 코드가 확인한다.

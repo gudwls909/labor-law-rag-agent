@@ -25,7 +25,7 @@ PER_IP_DAILY = int(os.getenv("PER_IP_DAILY", "30"))
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "")  # 비어 있으면 승인 기능을 끈다
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-app = FastAPI(title="HR 문서 Agent")
+app = FastAPI(title="HR Context Agent")
 CORPUS = corpus.load()
 if not os.path.exists(hrdb.DB_PATH):
     hrdb.reset()
